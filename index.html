@@ -1,0 +1,1852 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CM² 蠟燭材料 妝品級香精商品資訊</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* ════════════════════════════════
+           設計系統 tokens
+        ════════════════════════════════ */
+        :root {
+            --cream:     #FAF8F4;
+            --parchment: #F2EDE4;
+            --ivory:     #FFFDF9;
+            --coffee:    #2C1810;
+            --espresso:  #1A0F0A;
+            --latte:     #7A5C4E;
+            --amber:     #C4622D;
+            --amber-lt:  #F5E8DF;
+            --amber-xlt: #FBF4EF;
+            --gold:      #B8922A;
+            --sage:      #6B7C5C;
+            --blush:     #C4899A;
+            --border:    rgba(44,24,16,.10);
+            --border-md: rgba(44,24,16,.16);
+            --shadow-sm: 0 2px 12px rgba(44,24,16,.07);
+            --shadow-md: 0 8px 32px rgba(44,24,16,.12);
+            --shadow-lg: 0 20px 60px rgba(44,24,16,.18);
+            --r:         14px;
+            --r-lg:      22px;
+        }
+        * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            background: var(--cream);
+            font-family: 'DM Sans', system-ui, sans-serif;
+            color: var(--coffee);
+            min-height: 100vh;
+        }
+
+        /* 紙質紋理背景 */
+        body::before {
+            content: '';
+            position: fixed; inset: 0; z-index: -1;
+            background-image:
+                radial-gradient(ellipse 80% 60% at 15% 10%, rgba(196,98,45,.06) 0%, transparent 60%),
+                radial-gradient(ellipse 60% 50% at 85% 90%, rgba(184,146,42,.05) 0%, transparent 60%);
+        }
+
+        /* ════ 字型輔助 ════ */
+        .font-display  { font-family: 'Playfair Display', Georgia, serif; }
+        .font-body     { font-family: 'DM Sans', system-ui, sans-serif; }
+
+        /* ════ 滾動條美化 ════ */
+        ::-webkit-scrollbar       { width: 5px; height: 5px; }
+        ::-webkit-scrollbar-track { background: var(--parchment); }
+        ::-webkit-scrollbar-thumb { background: rgba(44,24,16,.2); border-radius: 99px; }
+
+        /* ════════════════════════════════
+           頁首
+        ════════════════════════════════ */
+        .site-header {
+            padding: 28px 24px 0;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        @media (min-width: 768px) { .site-header { padding: 40px 40px 0; } }
+
+        .brand-row {
+            display: flex; align-items: flex-start;
+            justify-content: space-between; gap: 16px;
+            margin-bottom: 24px;
+        }
+        .brand-lockup {}
+        .brand-sup {
+            font-size: .68rem; font-weight: 600; letter-spacing: .15em;
+            text-transform: uppercase; color: var(--latte);
+            margin-bottom: 4px;
+        }
+        .brand-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.5rem, 5vw, 2.2rem);
+            font-weight: 700; line-height: 1.1;
+            color: var(--espresso);
+            letter-spacing: -.01em;
+        }
+        .brand-title em {
+            font-style: italic;
+            color: var(--amber);
+        }
+        .brand-sub {
+            font-size: .78rem; color: var(--latte); font-weight: 400;
+            margin-top: 4px; letter-spacing: .03em;
+        }
+
+        /* 問卷按鈕 */
+        .quiz-launch-btn {
+            flex-shrink: 0;
+            display: flex; align-items: center; gap: 8px;
+            padding: 10px 18px; border-radius: 99px;
+            background: var(--espresso); color: var(--ivory);
+            font-size: .78rem; font-weight: 600; letter-spacing: .02em;
+            border: none; cursor: pointer;
+            transition: background .2s, transform .15s;
+            white-space: nowrap;
+        }
+        .quiz-launch-btn:hover   { background: var(--coffee); transform: translateY(-1px); }
+        .quiz-launch-btn:active  { transform: translateY(0); }
+
+        /* ════ 搜尋欄 ════ */
+        .search-wrap {
+            position: relative; margin-bottom: 16px;
+        }
+        .search-input {
+            width: 100%; height: 46px;
+            padding: 0 44px 0 48px;
+            background: var(--ivory);
+            border: 1.5px solid var(--border-md);
+            border-radius: 99px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: .9rem; color: var(--coffee);
+            outline: none;
+            transition: border-color .2s, box-shadow .2s;
+            box-shadow: var(--shadow-sm);
+        }
+        .search-input::placeholder { color: var(--latte); opacity: .7; }
+        .search-input:focus {
+            border-color: var(--amber);
+            box-shadow: 0 0 0 3px rgba(196,98,45,.12), var(--shadow-sm);
+        }
+        .search-icon {
+            position: absolute; left: 16px; top: 50%; transform: translateY(-50%);
+            color: var(--latte);
+        }
+        .search-clear {
+            position: absolute; right: 14px; top: 50%; transform: translateY(-50%);
+            width: 22px; height: 22px; border-radius: 50%;
+            background: var(--parchment); border: none; cursor: pointer;
+            display: none; align-items: center; justify-content: center;
+            color: var(--latte); font-size: .8rem; transition: background .15s;
+        }
+        .search-clear.visible { display: flex; }
+        .search-clear:hover { background: rgba(196,98,45,.15); color: var(--amber); }
+
+        /* ════ 控制列 ════ */
+        .controls-row {
+            display: flex; align-items: center; gap: 8px;
+            overflow-x: auto; -webkit-overflow-scrolling: touch;
+            scrollbar-width: none; padding-bottom: 2px;
+        }
+        .controls-row::-webkit-scrollbar { display: none; }
+
+        /* 音符範圍 tab */
+        .note-tab {
+            flex-shrink: 0;
+            padding: 6px 14px; border-radius: 99px;
+            font-size: .75rem; font-weight: 500; letter-spacing: .01em;
+            border: 1.5px solid var(--border-md);
+            color: var(--latte); background: var(--ivory);
+            cursor: pointer; transition: all .18s; white-space: nowrap;
+        }
+        .note-tab:hover { border-color: var(--amber); color: var(--amber); background: var(--amber-xlt); }
+        .note-tab.active-tab {
+            background: var(--espresso); color: var(--ivory);
+            border-color: var(--espresso); font-weight: 600;
+        }
+
+        .ctrl-sep {
+            flex-shrink: 0; width: 1px; height: 20px;
+            background: var(--border); margin: 0 2px;
+        }
+
+        .ctrl-btn {
+            flex-shrink: 0;
+            display: flex; align-items: center; gap: 6px;
+            padding: 6px 14px; border-radius: 99px;
+            font-size: .75rem; font-weight: 500;
+            border: 1.5px solid var(--border-md);
+            color: var(--latte); background: var(--ivory);
+            cursor: pointer; transition: all .18s; white-space: nowrap;
+        }
+        .ctrl-btn:hover { border-color: var(--amber); color: var(--amber); background: var(--amber-xlt); }
+        .ctrl-btn.active { background: var(--espresso); color: var(--ivory); border-color: var(--espresso); }
+
+        /* 視圖切換 — 手機才顯示 */
+        #viewToggleBtn { display: none; margin-left: auto; }
+        @media (max-width: 767px) { #viewToggleBtn { display: flex; } }
+
+        /* ════ 分類過濾膠囊 ════ */
+        .filter-row {
+            display: flex; gap: 7px; overflow-x: auto;
+            -webkit-overflow-scrolling: touch; scrollbar-width: none;
+            padding-bottom: 2px; flex-wrap: nowrap;
+        }
+        .filter-row::-webkit-scrollbar { display: none; }
+
+        .filter-chip {
+            flex-shrink: 0;
+            padding: 5px 14px; border-radius: 99px;
+            font-size: .72rem; font-weight: 500;
+            border: 1.5px solid var(--border);
+            background: var(--ivory); color: var(--latte);
+            cursor: pointer; transition: all .15s; white-space: nowrap;
+        }
+        .filter-chip:hover { border-color: var(--amber); color: var(--amber); background: var(--amber-xlt); }
+        .filter-chip.active-filter {
+            background: var(--amber); color: #fff;
+            border-color: var(--amber); font-weight: 600;
+        }
+        /* 各香調特色顏色 */
+        .filter-chip[data-type="floral"].active-filter { background: var(--blush); border-color: var(--blush); }
+        .filter-chip[data-type="woody"].active-filter  { background: var(--sage);  border-color: var(--sage); }
+        .filter-chip[data-type="tea"].active-filter    { background: #6B8E74;      border-color: #6B8E74; }
+        .filter-chip[data-type="milk"].active-filter   { background: var(--gold);  border-color: var(--gold); }
+
+        /* 搜尋結果統計 */
+        #searchResultCount {
+            font-size: .75rem; color: var(--latte); letter-spacing: .01em; min-height: 20px;
+            transition: opacity .2s;
+        }
+
+        /* ════════════════════════════════
+           主容器
+        ════════════════════════════════ */
+        .main-wrap {
+            max-width: 1100px; margin: 0 auto;
+            padding: 20px 24px 120px;
+        }
+        @media (min-width: 768px) { .main-wrap { padding: 24px 40px 80px; } }
+
+        /* ════ 地圖格子（桌機） ════ */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(11, 1fr);
+            gap: 6px; padding: 16px;
+            background: var(--ivory);
+            border-radius: var(--r-lg);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-sm);
+        }
+        @media (max-width: 767px) {
+            .grid-container { display: none; }
+            .grid-container.mobile-map-visible {
+                display: grid;
+                grid-template-columns: repeat(11, minmax(0,1fr));
+                gap: 3px; padding: 10px;
+                border-radius: var(--r);
+            }
+        }
+
+        /* 格子 */
+        .slot {
+            aspect-ratio: 1/1;
+            display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
+            text-align: center;
+            border: 1.5px solid transparent;
+            border-radius: 9px; font-size: .58rem;
+            padding: 3px; background: var(--parchment);
+            transition: all .2s cubic-bezier(.34,1.56,.64,1);
+            position: relative; cursor: default;
+        }
+        .slot.active {
+            cursor: pointer;
+            background: var(--ivory);
+            border-color: var(--border);
+        }
+        .slot.active:hover, .slot.active:focus {
+            transform: scale(1.08) translateY(-2px);
+            border-color: var(--amber);
+            background: var(--amber-xlt);
+            box-shadow: 0 6px 20px rgba(196,98,45,.18);
+            z-index: 10; outline: none;
+        }
+        .slot.active:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+        .slot.highlight  { border-color: var(--amber); background: var(--amber-xlt); box-shadow: 0 0 0 2px var(--amber); }
+        .slot.dimmed     { opacity: .15; filter: grayscale(1); pointer-events: none; }
+        .slot.wished     { background: linear-gradient(135deg,var(--ivory) 60%,rgba(196,98,45,.1) 100%); }
+        .slot.selected-compare { border-color: var(--gold); background: rgba(184,146,42,.1); box-shadow: 0 0 0 2px var(--gold); }
+        .slot.quiz-match-1 { border-color: var(--amber); background: var(--amber-xlt); box-shadow: 0 0 0 2px var(--amber); }
+        .slot.quiz-match-2 { border-color: var(--gold); background: rgba(184,146,42,.08); }
+        .slot.quiz-dimmed { opacity: .1; filter: grayscale(1); }
+
+        .id-badge {
+            font-weight: 700; color: var(--latte); font-size: .54rem;
+            letter-spacing: .01em; margin-bottom: 1px;
+        }
+        .slot.active .id-badge { color: var(--amber); }
+        .slot.quiz-match-1 .id-badge, .slot.quiz-match-2 .id-badge { color: var(--gold); }
+        .name-zh {
+            font-weight: 600; color: var(--coffee); line-height: 1.15;
+            font-size: .58rem;
+            display: -webkit-box; -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical; overflow: hidden;
+        }
+        .slot.wished .heart-btn svg { fill: var(--blush); stroke: var(--blush); }
+
+        /* 格子愛心角標 */
+        .slot .heart-btn {
+            position: absolute; top: 2px; right: 2px; width: 16px; height: 16px;
+            display: flex; align-items: center; justify-content: center;
+            opacity: 0; transition: opacity .15s; z-index: 5;
+            background: none; border: none; padding: 0; cursor: pointer;
+        }
+        @media (hover: hover) { .slot:hover .heart-btn, .slot:focus .heart-btn { opacity: 1; } }
+        @media (hover: none)  { .slot.wished .heart-btn { opacity: 1; } }
+
+        /* ════ 地圖 row 標籤 ════ */
+        .map-labels {
+            display: grid;
+            grid-template-columns: repeat(11, 1fr);
+            gap: 6px; padding: 0 16px 6px;
+        }
+        .map-col-label {
+            text-align: center; font-size: .52rem; color: var(--latte);
+            font-weight: 500; letter-spacing: .02em;
+        }
+        @media (max-width: 767px) {
+            .map-labels { display: none; }
+        }
+
+        /* ════ 排別指示 ════ */
+        .row-indicator {
+            display: flex; align-items: center; gap: 10px;
+            padding: 8px 16px; font-size: .65rem;
+            color: var(--latte); border-bottom: 1px solid var(--border);
+        }
+        .row-badge {
+            font-size: .6rem; font-weight: 600; padding: 2px 8px;
+            border-radius: 99px; background: var(--parchment);
+            border: 1px solid var(--border);
+            color: var(--latte);
+        }
+
+        /* ════════════════════════════════
+           清單卡片（手機主視圖）
+        ════════════════════════════════ */
+        #list-root { display: none; }
+        @media (max-width: 767px) { #list-root { display: flex; flex-direction: column; gap: 6px; } }
+
+        .list-card {
+            background: var(--ivory);
+            border-radius: var(--r);
+            padding: 13px 14px 13px 16px;
+            display: flex; align-items: center; gap: 12px;
+            border: 1px solid var(--border);
+            cursor: pointer; position: relative;
+            transition: border-color .18s, box-shadow .18s, transform .15s;
+            box-shadow: var(--shadow-sm);
+            -webkit-user-select: none; user-select: none;
+        }
+        .list-card:active { transform: scale(.99); background: var(--parchment); }
+        .list-card.highlight { border-color: var(--amber); box-shadow: 0 0 0 1.5px var(--amber), var(--shadow-sm); }
+        .list-card.dimmed { opacity: .2; filter: grayscale(1); pointer-events: none; }
+        .list-card.wished { background: linear-gradient(135deg, var(--ivory) 60%, rgba(196,98,45,.07) 100%); }
+        .list-card.quiz-match-1 { border-color: var(--amber); box-shadow: 0 0 0 1.5px var(--amber); background: var(--amber-xlt); }
+        .list-card.quiz-match-2 { border-color: var(--gold); background: rgba(184,146,42,.06); }
+        .list-card.quiz-dimmed  { opacity: .12; filter: grayscale(1); pointer-events: none; }
+        .list-card.selected-compare { border-color: var(--gold); background: rgba(184,146,42,.08); box-shadow: 0 0 0 1.5px var(--gold); }
+
+        .list-num {
+            font-family: 'Playfair Display', serif;
+            font-size: .8rem; font-weight: 700; color: var(--amber);
+            min-width: 32px; text-align: center; flex-shrink: 0; line-height: 1;
+        }
+        .list-sep {
+            width: 1px; height: 38px; background: var(--border); flex-shrink: 0;
+        }
+        .list-info { flex: 1; min-width: 0; }
+        .list-name-zh {
+            font-weight: 600; color: var(--espresso); font-size: .95rem; line-height: 1.25;
+        }
+        .list-name-en {
+            font-size: .64rem; color: var(--latte); font-weight: 400;
+            letter-spacing: .06em; text-transform: uppercase; margin-top: 2px;
+        }
+        .list-tags { display: flex; gap: 4px; margin-top: 6px; flex-wrap: wrap; }
+        .list-tag {
+            font-size: .58rem; font-weight: 600; padding: 2px 8px;
+            border-radius: 99px; line-height: 1.5; letter-spacing: .02em;
+        }
+        .tag-floral { background: rgba(196,137,154,.15); color: #8B3A50; }
+        .tag-woody  { background: rgba(107,124,92,.15);  color: #3D5230; }
+        .tag-fruity { background: rgba(196,98,45,.12);   color: var(--amber); }
+        .tag-tea    { background: rgba(107,142,116,.15); color: #2E6647; }
+        .tag-milk   { background: rgba(184,146,42,.15);  color: #7A5E10; }
+
+        .list-heart-btn {
+            width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0;
+            display: flex; align-items: center; justify-content: center;
+            background: none; border: none; cursor: pointer;
+            color: var(--border-md); transition: color .18s, transform .15s;
+        }
+        .list-heart-btn:hover { transform: scale(1.15); color: var(--blush); }
+        .list-heart-icon { fill: none; transition: fill .18s; stroke: currentColor; stroke-width: 2; }
+        .list-card.wished .list-heart-btn { color: var(--blush); }
+        .list-card.wished .list-heart-icon { fill: var(--blush); }
+
+        /* ════════════════════════════════
+           彈窗底層
+        ════════════════════════════════ */
+        .modal-overlay {
+            display: none; position: fixed; inset: 0;
+            background: rgba(26,15,10,.55);
+            backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+            z-index: 100; align-items: flex-end; justify-content: center;
+        }
+        .modal-overlay.show { display: flex; }
+        @media (min-width: 640px) { .modal-overlay { align-items: center; padding: 1rem; } }
+
+        /* ════ 主詳情彈窗 ════ */
+        #fragranceModal .modal-card {
+            background: var(--ivory);
+            width: 100%; max-width: 460px;
+            border-radius: 24px 24px 0 0;
+            padding: 0 22px max(28px, env(safe-area-inset-bottom));
+            overflow-y: auto; max-height: 94dvh;
+            box-shadow: var(--shadow-lg);
+        }
+        @media (min-width: 640px) {
+            #fragranceModal .modal-card {
+                border-radius: var(--r-lg); padding: 32px;
+                max-height: 88vh;
+            }
+        }
+
+        .drag-handle {
+            width: 36px; height: 3px;
+            background: var(--border-md); border-radius: 99px;
+            margin: 14px auto 20px;
+        }
+        @media (min-width: 640px) { .drag-handle { display: none; } }
+
+        /* 彈窗標題區 */
+        .modal-header-accent {
+            position: absolute; top: 0; right: 0;
+            width: 80px; height: 80px;
+            background: radial-gradient(circle at top right, var(--amber-xlt), transparent 70%);
+            border-radius: 0 var(--r-lg) 0 100%;
+            pointer-events: none;
+        }
+        @media (max-width: 639px) { .modal-header-accent { display: none; } }
+
+        .m-code-badge {
+            display: inline-flex; align-items: center;
+            padding: 3px 10px 3px 3px;
+            border-radius: 99px;
+            border: 1.5px solid var(--border-md);
+            gap: 6px; margin-bottom: 10px;
+        }
+        .m-code-dot {
+            width: 22px; height: 22px; border-radius: 50%;
+            background: var(--amber); color: #fff;
+            display: flex; align-items: center; justify-content: center;
+            font-size: .6rem; font-weight: 800; letter-spacing: .02em;
+        }
+        .m-code-num { font-size: .7rem; font-weight: 700; color: var(--latte); letter-spacing: .05em; }
+        .m-stock { font-size: .62rem; font-weight: 600; color: #5C9E76; letter-spacing: .08em; text-transform: uppercase; }
+
+        .m-name-zh-display {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.6rem, 6vw, 2.1rem);
+            font-weight: 700; line-height: 1.1; color: var(--espresso);
+            margin-bottom: 4px;
+        }
+        .m-name-en-display {
+            font-size: .7rem; color: var(--latte); font-weight: 400;
+            letter-spacing: .1em; text-transform: uppercase;
+        }
+
+        /* 香調區塊 */
+        .note-section {
+            background: var(--parchment);
+            border-radius: var(--r); padding: 14px;
+            display: grid; gap: 10px;
+            border: 1px solid var(--border);
+        }
+        .note-item { display: flex; gap: 10px; align-items: flex-start; }
+        .note-icon-wrap {
+            width: 30px; height: 30px; border-radius: 50%; flex-shrink: 0;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .note-icon-top  { background: rgba(196,98,45,.12); color: var(--amber); }
+        .note-icon-mid  { background: rgba(196,137,154,.12); color: var(--blush); }
+        .note-icon-base { background: rgba(107,124,92,.12); color: var(--sage); }
+        .note-label-text {
+            font-size: .6rem; font-weight: 700; text-transform: uppercase;
+            letter-spacing: .1em; color: var(--latte); margin-bottom: 2px;
+        }
+        .note-value-text { font-size: .82rem; color: var(--coffee); line-height: 1.5; font-weight: 400; }
+
+        /* 動作按鈕 */
+        .action-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+        .action-btn {
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            gap: 5px; padding: 12px 6px;
+            border-radius: var(--r); border: 1.5px solid var(--border-md);
+            background: var(--ivory); color: var(--latte);
+            font-size: .7rem; font-weight: 600; cursor: pointer;
+            transition: all .18s; text-decoration: none;
+        }
+        .action-btn:hover { border-color: var(--amber); color: var(--amber); background: var(--amber-xlt); }
+        .action-btn.primary {
+            background: var(--espresso); color: var(--ivory); border-color: var(--espresso);
+        }
+        .action-btn.primary:hover { background: var(--coffee); border-color: var(--coffee); }
+        .action-btn.heart-active { border-color: var(--blush); color: var(--blush); background: rgba(196,137,154,.08); }
+
+        /* Mini-map */
+        #minimap-toggle {
+            width: 100%; display: flex; align-items: center;
+            justify-content: space-between;
+            padding: 11px 14px; border-radius: var(--r);
+            border: 1.5px solid var(--border-md);
+            background: var(--ivory); color: var(--latte);
+            font-size: .78rem; font-weight: 600;
+            cursor: pointer; transition: all .18s; margin-top: 12px;
+        }
+        #minimap-toggle:hover,
+        #minimap-toggle[aria-expanded="true"] {
+            border-color: var(--amber); color: var(--amber); background: var(--amber-xlt);
+        }
+        #minimap-wrap { display: none; margin-top: 8px; }
+        #minimap-wrap.open { display: block; }
+
+        .minimap-grid {
+            display: grid; grid-template-columns: repeat(11, 1fr);
+            gap: 3px; padding: 10px;
+            background: var(--parchment); border-radius: var(--r);
+            border: 1px solid var(--border);
+        }
+        .mm-cell {
+            aspect-ratio: 1/1; border-radius: 4px;
+            background: var(--border); border: 1px solid transparent;
+            display: flex; align-items: center; justify-content: center;
+            font-size: .42rem; font-weight: 700; color: transparent;
+        }
+        .mm-cell.mm-active { background: var(--parchment); border-color: var(--border); }
+        .mm-cell.mm-empty  { background: rgba(44,24,16,.04); opacity: .5; }
+        .mm-cell.mm-target {
+            background: var(--amber); border-color: var(--amber); color: #fff; font-size: .48rem;
+            box-shadow: 0 0 0 2px var(--ivory), 0 0 0 4px var(--amber);
+            z-index: 1; position: relative;
+        }
+        #minimap-location-text {
+            font-size: .72rem; color: var(--latte); text-align: center;
+            margin-top: 8px; line-height: 1.5;
+        }
+
+        .modal-fine-print {
+            font-size: .65rem; color: var(--latte); text-align: center;
+            opacity: .6; padding-top: 4px; padding-bottom: 4px;
+        }
+
+        /* ════ 問卷彈窗 ════ */
+        #quizModal {
+            display: none; position: fixed; inset: 0;
+            background: rgba(26,15,10,.6); backdrop-filter: blur(12px);
+            z-index: 130; align-items: flex-end; justify-content: center;
+        }
+        #quizModal.show { display: flex; }
+        @media (min-width: 640px) { #quizModal { align-items: center; padding: 1rem; } }
+        #quizModal .quiz-card {
+            background: var(--ivory); width: 100%; max-width: 520px;
+            border-radius: 24px 24px 0 0;
+            padding: 0 22px max(28px, env(safe-area-inset-bottom));
+            max-height: 92dvh; overflow-y: auto;
+            box-shadow: var(--shadow-lg);
+        }
+        @media (min-width: 640px) { #quizModal .quiz-card { border-radius: var(--r-lg); padding: 32px; } }
+
+        .quiz-progress-bar { height: 3px; background: var(--parchment); border-radius: 99px; overflow: hidden; }
+        .quiz-progress-fill {
+            height: 100%; border-radius: 99px;
+            background: linear-gradient(90deg, var(--amber), var(--gold));
+            transition: width .4s ease;
+        }
+        .quiz-option {
+            border: 1.5px solid var(--border-md);
+            border-radius: var(--r); padding: 13px 16px;
+            cursor: pointer; transition: all .18s;
+            font-size: .88rem; font-weight: 500; color: var(--latte);
+            text-align: left; background: var(--ivory); width: 100%; min-height: 48px;
+            font-family: 'DM Sans', sans-serif;
+        }
+        .quiz-option:hover  { border-color: var(--amber); color: var(--coffee); background: var(--amber-xlt); }
+        .quiz-option.selected { border-color: var(--amber); background: var(--amber-xlt); color: var(--espresso); font-weight: 600; }
+
+        /* ════ 收藏 FAB ════ */
+        #wishlistFab {
+            position: fixed; bottom: 28px; right: 20px;
+            background: var(--espresso); color: var(--ivory);
+            border: none; border-radius: 99px;
+            padding: 12px 18px;
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 600; font-size: .8rem;
+            display: flex; align-items: center; gap: 8px;
+            cursor: pointer;
+            box-shadow: 0 8px 28px rgba(44,24,16,.32);
+            transition: transform .2s, opacity .2s, bottom .3s;
+            z-index: 88; opacity: 0; pointer-events: none;
+        }
+        #wishlistFab.show { opacity: 1; pointer-events: auto; }
+        #wishlistFab:hover { transform: scale(1.04) translateY(-1px); }
+        body.compare-active #wishlistFab { bottom: 80px; }
+
+        /* ════ 收藏抽屜 ════ */
+        #wishlistDrawer {
+            position: fixed; top: 0; right: 0; bottom: 0;
+            width: min(400px, 100vw);
+            background: var(--ivory);
+            box-shadow: -12px 0 48px rgba(44,24,16,.15);
+            z-index: 200;
+            transform: translateX(110%);
+            transition: transform .32s cubic-bezier(.4,0,.2,1);
+            display: flex; flex-direction: column;
+        }
+        #wishlistDrawer.open { transform: translateX(0); }
+        #drawerOverlay {
+            display: none; position: fixed; inset: 0;
+            background: rgba(26,15,10,.4); backdrop-filter: blur(6px); z-index: 199;
+        }
+        #drawerOverlay.show { display: block; }
+        .wish-item {
+            display: flex; align-items: center; gap: 12px;
+            padding: 12px 20px; border-bottom: 1px solid var(--border);
+            transition: background .12s;
+        }
+        .wish-item:hover { background: var(--parchment); }
+        .wish-num { font-family: 'Playfair Display', serif; font-size: .75rem; font-weight: 700; color: var(--amber); min-width: 38px; }
+        .wish-name { flex: 1; font-weight: 500; color: var(--espresso); font-size: .88rem; }
+        .wish-name small { display: block; font-weight: 400; color: var(--latte); font-size: .7rem; letter-spacing: .04em; }
+
+        /* ════ 比較 ════ */
+        #compareBar {
+            position: fixed; bottom: 0; left: 0; right: 0;
+            background: var(--espresso); color: var(--ivory);
+            padding: 13px 20px;
+            padding-bottom: max(13px, env(safe-area-inset-bottom));
+            display: none; flex-wrap: wrap; align-items: center;
+            justify-content: space-between; gap: 10px;
+            z-index: 90; box-shadow: 0 -6px 30px rgba(44,24,16,.25);
+        }
+        #compareBar.show { display: flex; }
+        #compareBar .compare-chip {
+            background: rgba(255,255,255,.12); border-radius: 99px;
+            padding: 4px 12px; font-size: .75rem; font-weight: 500;
+            display: flex; align-items: center; gap: 6px;
+        }
+        #compareBar .compare-chip button { color: rgba(255,255,255,.5); transition: color .15s; }
+        #compareBar .compare-chip button:hover { color: #fff; }
+
+        #compareModal {
+            display: none; position: fixed; inset: 0;
+            background: rgba(26,15,10,.65); backdrop-filter: blur(12px);
+            z-index: 110; align-items: center; justify-content: center; padding: 1rem;
+        }
+        #compareModal.show { display: flex; }
+        .compare-card {
+            background: var(--ivory); border-radius: var(--r-lg);
+            padding: 1.25rem; flex: 1; min-width: 0;
+            border: 1px solid var(--border);
+        }
+        .note-row { border-bottom: 1px dashed var(--border); padding: 7px 0; }
+        .note-row:last-child { border-bottom: none; }
+        .note-label { font-size: .6rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--latte); margin-bottom: 2px; }
+        .note-val { font-size: .76rem; color: var(--coffee); line-height: 1.4; }
+
+        /* ════ QR ════ */
+        #qrModal {
+            display: none; position: fixed; inset: 0;
+            background: rgba(26,15,10,.65); backdrop-filter: blur(8px);
+            z-index: 120; align-items: center; justify-content: center; padding: 1rem;
+        }
+        #qrModal.show { display: flex; }
+
+        /* ════ 裝飾分隔線 ════ */
+        .ornament-divider {
+            display: flex; align-items: center; gap: 12px;
+            margin: 16px 0; color: var(--border-md);
+        }
+        .ornament-divider::before, .ornament-divider::after {
+            content: ''; flex: 1; height: 1px; background: var(--border);
+        }
+        .ornament-divider span { font-size: .65rem; letter-spacing: .15em; color: var(--latte); }
+
+        /* ════ 底部 footer ════ */
+        .site-footer {
+            margin-top: 28px; padding: 18px 20px;
+            background: var(--ivory); border-radius: var(--r-lg);
+            border: 1px solid var(--border);
+            display: flex; flex-wrap: wrap; justify-content: center; gap: 16px;
+            font-size: .72rem; color: var(--latte);
+        }
+        .footer-item { display: flex; align-items: center; gap: 7px; }
+        .footer-dot {
+            width: 10px; height: 10px; border-radius: 50%;
+            border: 2px solid var(--amber); background: var(--ivory);
+        }
+
+        /* ════ 淡入動畫 ════ */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(12px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        .list-card { animation: fadeInUp .25s ease both; }
+        .list-card:nth-child(1)  { animation-delay: .03s; }
+        .list-card:nth-child(2)  { animation-delay: .06s; }
+        .list-card:nth-child(3)  { animation-delay: .09s; }
+        .list-card:nth-child(4)  { animation-delay: .12s; }
+        .list-card:nth-child(5)  { animation-delay: .15s; }
+        .list-card:nth-child(n+6) { animation-delay: .18s; }
+
+        /* ════ 搜尋結果動畫 ════ */
+        .slot.active, .list-card { will-change: transform; }
+
+        /* ════ 無障礙 ════ */
+        .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+    </style>
+</head>
+<body>
+
+    <!-- ═══ 頁首控制區 ═══ -->
+    <header class="site-header">
+        <div class="brand-row">
+            <div class="brand-lockup">
+                <p class="brand-sup">Fragrance Collection</p>
+                <h1 class="brand-title">CM² <em>蠟燭材料</em></h1>
+                <p class="brand-sub">妝品級香精商品資訊</p>
+            </div>
+            <button id="quizBtn" class="quiz-launch-btn">
+                <i data-lucide="sparkles" size="14"></i>
+                <span>香味問卷</span>
+            </button>
+        </div>
+
+        <!-- 搜尋 -->
+        <div class="search-wrap">
+            <label for="searchInput" class="sr-only">搜尋香精</label>
+            <i data-lucide="search" class="search-icon" size="16"></i>
+            <input type="text" id="searchInput" class="search-input"
+                   placeholder="搜尋編號、名稱或香氣成分⋯">
+            <button class="search-clear" id="searchClearBtn" aria-label="清除搜尋">✕</button>
+        </div>
+
+        <!-- 搜尋範圍 + 比較 + 視圖切換 -->
+        <div class="controls-row" style="margin-bottom:12px">
+            <span style="font-size:.68rem;font-weight:600;color:var(--latte);flex-shrink:0;letter-spacing:.03em">範圍</span>
+            <button class="note-tab active-tab" data-note="all">全部</button>
+            <button class="note-tab" data-note="top">前味</button>
+            <button class="note-tab" data-note="mid">中味</button>
+            <button class="note-tab" data-note="back">後味</button>
+            <div class="ctrl-sep"></div>
+            <button id="compareModeBtn" class="ctrl-btn" aria-pressed="false">
+                <i data-lucide="layers" size="12"></i> 比較
+            </button>
+            <button id="viewToggleBtn" class="ctrl-btn">
+                <i data-lucide="map" size="12" id="viewToggleIcon"></i>
+                <span id="viewToggleLabel">地圖</span>
+            </button>
+        </div>
+
+        <!-- 香調分類 -->
+        <div class="filter-row" style="margin-bottom:10px" role="group" aria-label="香調分類">
+            <button data-type="all"    class="filter-chip" aria-pressed="true">全部</button>
+            <button data-type="floral" class="filter-chip">🌸 花香</button>
+            <button data-type="woody"  class="filter-chip">🌿 木質</button>
+            <button data-type="fruity" class="filter-chip">🍑 果香</button>
+            <button data-type="tea"    class="filter-chip">🍃 茶香</button>
+            <button data-type="milk"   class="filter-chip">🍮 奶甜</button>
+        </div>
+
+        <div id="searchResultCount" style="padding-bottom:8px"></div>
+    </header>
+
+    <!-- ═══ 主內容 ═══ -->
+    <main class="main-wrap">
+        <!-- 地圖（桌機 & 手機切換） -->
+        <div id="map-root" class="grid-container" role="list" aria-label="香精位置地圖"></div>
+
+        <!-- 清單（手機預設） -->
+        <div id="list-root" role="list" aria-label="香精清單"></div>
+
+        <!-- Footer -->
+        <div class="site-footer">
+            <div class="footer-item"><div class="footer-dot"></div><span>點擊查看詳細資訊</span></div>
+            <div class="footer-item"><i data-lucide="heart" size="12" style="color:var(--blush)"></i><span>收藏心儀香精</span></div>
+            <div class="footer-item"><i data-lucide="layers" size="12" style="color:var(--gold)"></i><span>最多比較 3 款</span></div>
+        </div>
+    </main>
+
+    <!-- ═══ 收藏 FAB ═══ -->
+    <button id="wishlistFab" aria-label="開啟收藏清單">
+        <i data-lucide="heart" size="16"></i>
+        <span>我的收藏</span>
+        <span id="wishCount" style="background:var(--amber);color:#fff;border-radius:99px;font-size:.65rem;font-weight:800;padding:1px 7px;min-width:20px;text-align:center;">0</span>
+    </button>
+
+    <!-- ═══ 收藏抽屜遮罩 ═══ -->
+    <div id="drawerOverlay" onclick="closeWishlist()"></div>
+
+    <!-- ═══ 收藏抽屜 ═══ -->
+    <div id="wishlistDrawer" role="dialog" aria-modal="true" aria-label="我的收藏清單">
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:22px 22px 16px;border-bottom:1px solid var(--border)">
+            <h2 style="font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:700;color:var(--espresso);display:flex;align-items:center;gap:8px">
+                <i data-lucide="heart" style="color:var(--blush)" size="18"></i> 我的收藏
+            </h2>
+            <button onclick="closeWishlist()" style="color:var(--latte);background:none;border:none;cursor:pointer;transition:color .15s" aria-label="關閉">
+                <i data-lucide="x-circle" size="22"></i>
+            </button>
+        </div>
+        <div id="wishlistBody" style="flex:1;overflow-y:auto;padding:8px 0"></div>
+        <div style="padding:16px 22px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:10px">
+            <button onclick="copyWishlist()"
+                style="padding:12px;border:1.5px solid var(--border-md);color:var(--latte);font-weight:600;border-radius:var(--r);background:var(--ivory);cursor:pointer;font-family:'DM Sans',sans-serif;font-size:.85rem;display:flex;align-items:center;justify-content:center;gap:8px;transition:all .15s"
+                onmouseover="this.style.borderColor='var(--amber)';this.style.color='var(--amber)'"
+                onmouseout="this.style.borderColor='var(--border-md)';this.style.color='var(--latte)'">
+                <i data-lucide="copy" size="15"></i> 複製編號清單
+            </button>
+            <button onclick="clearWishlist()"
+                style="padding:10px;color:var(--latte);font-size:.8rem;font-weight:500;background:none;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;transition:color .15s"
+                onmouseover="this.style.color='var(--blush)'"
+                onmouseout="this.style.color='var(--latte)'">
+                清空收藏
+            </button>
+        </div>
+    </div>
+
+    <!-- ═══ 問卷彈窗 ═══ -->
+    <div id="quizModal" role="dialog" aria-modal="true" aria-labelledby="quiz-title" onclick="closeQuiz()">
+        <div class="quiz-card" onclick="event.stopPropagation()">
+            <div class="drag-handle"></div>
+            <button onclick="closeQuiz()" style="position:absolute;top:14px;right:14px;color:var(--latte);background:none;border:none;cursor:pointer" aria-label="關閉問卷">
+                <i data-lucide="x-circle" size="22"></i>
+            </button>
+            <div class="quiz-progress-bar" style="margin-bottom:24px">
+                <div class="quiz-progress-fill" id="quizProgressFill" style="width:0%"></div>
+            </div>
+            <div id="quizStepWrap"></div>
+            <div style="display:flex;gap:10px;margin-top:20px;padding-bottom:4px">
+                <button id="quizPrevBtn" onclick="quizPrev()"
+                    style="padding:12px 18px;border:1.5px solid var(--border-md);color:var(--latte);font-weight:600;border-radius:var(--r);background:var(--ivory);cursor:pointer;font-family:'DM Sans',sans-serif;font-size:.85rem;transition:all .15s;display:none">
+                    ← 上一題
+                </button>
+                <button id="quizNextBtn" onclick="quizNext()"
+                    style="flex:1;padding:13px;background:var(--espresso);color:var(--ivory);font-weight:700;border-radius:var(--r);border:none;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:.88rem;transition:opacity .15s;opacity:.3"
+                    disabled>下一題</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══ 主詳情彈窗 ═══ -->
+    <div id="fragranceModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="m-name-zh" onclick="closeModal()">
+        <div class="modal-card" onclick="event.stopPropagation()" style="position:relative">
+            <div class="modal-header-accent"></div>
+            <div class="drag-handle"></div>
+
+            <button onclick="closeModal()"
+                    style="position:absolute;top:14px;right:14px;color:var(--latte);background:none;border:none;cursor:pointer;transition:color .15s;z-index:5"
+                    aria-label="關閉彈窗">
+                <i data-lucide="x-circle" size="22"></i>
+            </button>
+
+            <!-- 編號 + 現貨 -->
+            <div class="m-code-badge">
+                <div class="m-code-dot" id="m-code-dot">000</div>
+                <span class="m-code-num" id="m-code">NO. 000</span>
+                <span class="m-stock">In Stock</span>
+            </div>
+
+            <!-- 名稱 -->
+            <h2 id="m-name-zh" class="m-name-zh-display">名稱</h2>
+            <p  id="m-name-en" class="m-name-en-display" style="margin-bottom:18px"></p>
+
+            <!-- 香調 -->
+            <div class="note-section" style="margin-bottom:18px">
+                <div class="note-item">
+                    <div class="note-icon-wrap note-icon-top"><i data-lucide="wind" size="13"></i></div>
+                    <div><p class="note-label-text">前味 Top</p><p id="m-top" class="note-value-text"></p></div>
+                </div>
+                <div class="note-item">
+                    <div class="note-icon-wrap note-icon-mid"><i data-lucide="heart" size="13"></i></div>
+                    <div><p class="note-label-text">中味 Middle</p><p id="m-mid" class="note-value-text"></p></div>
+                </div>
+                <div class="note-item">
+                    <div class="note-icon-wrap note-icon-base"><i data-lucide="anchor" size="13"></i></div>
+                    <div><p class="note-label-text">後味 Base</p><p id="m-back" class="note-value-text"></p></div>
+                </div>
+            </div>
+
+            <!-- 動作按鈕 -->
+            <div class="action-row" style="margin-bottom:6px">
+                <a id="m-ifra" href="#" target="_blank" rel="noopener noreferrer" class="action-btn">
+                    <i data-lucide="shield-check" size="15"></i>
+                    <span>IFRA</span>
+                </a>
+                <button id="m-heart-btn" onclick="toggleWishFromModal()" class="action-btn">
+                    <i data-lucide="heart" size="15"></i>
+                    <span id="m-heart-label">收藏</span>
+                </button>
+                <a id="m-shop" href="#" target="_blank" rel="noopener noreferrer" class="action-btn primary">
+                    <i data-lucide="shopping-bag" size="15"></i>
+                    <span>購買</span>
+                </a>
+            </div>
+
+            <!-- 試聞區位置 -->
+            <button id="minimap-toggle" aria-expanded="false" onclick="toggleMinimap()">
+                <span style="display:flex;align-items:center;gap:8px">
+                    <i data-lucide="map-pin" size="14"></i>
+                    試聞區位置
+                </span>
+                <i data-lucide="chevron-down" size="14" id="minimap-chevron" style="transition:transform .2s"></i>
+            </button>
+            <div id="minimap-wrap">
+                <div class="minimap-grid" id="minimap-grid"></div>
+                <p id="minimap-location-text"></p>
+            </div>
+
+            <p class="modal-fine-print" style="margin-top:16px">※ DIY原料僅供外用添香，請按建議比例添加</p>
+        </div>
+    </div>
+
+    <script>
+    // ============================================================
+    // 改進 1：資料外部化
+    // 將 fragranceData 抽離為獨立常數，
+    // 未來可輕鬆改為 fetch('./data.json') 取代此段
+    // ============================================================
+    const fragranceData = {
+        101: { zh: "鈴蘭", en: "MUGUET", types: ["floral"], top: "GREEN 青香、LEMON 檸檬、MUGUET 鈴蘭", mid: "ROSE 玫瑰、MUGUET 鈴蘭、JASMINE 茉莉花、YLANG YLANG 依蘭依蘭", back: "FLORAL 花香、VANILLA 香草", ifra: "https://drive.google.com/file/d/1j9Vp0JOWQtqTsZlWYeJU9_O3zhcp5Zag/view?usp=drive_link", shop: "https://www.shop2000.com.tw/CM%E8%A0%9F%E7%87%AD%E6%9D%90%E6%96%99/product/p37550229" },
+        102: { zh: "橙花", en: "JASMINE NEROLI", types: ["floral"], top: "NEROLI 苦橙、LEMON 檸檬、JASMINE 茉莉花", mid: "ROSE 玫瑰、MUGUET 鈴蘭、JASMINE 茉莉花、ORANGE FLOWER 橙花", back: "JASMINE 茉莉花、ORANGE FLOWER 橙花", ifra: "https://drive.google.com/file/d/1p7LuvfqDTTZKakmVhRhhMPnYF2bGv3B5/view?usp=drive_link", shop: "https://www.shop2000.com.tw/CM%E8%A0%9F%E7%87%AD%E6%9D%90%E6%96%99/product/p37820389" },
+        103: { zh: "茉莉", en: "JASMINE FRESH", types: ["floral", "fruity"], top: "GREEN 青香、JASMINE 茉莉花、HYACINTH 風信子", mid: "ROSE 玫瑰、JASMINE 茉莉花、ORANGE FLOWER 橙花", back: "PEACH 桃、JASMINE 茉莉花、ORANGE FLOWER 橙花", ifra: "https://drive.google.com/file/d/1nrv4sfwpsneFqcJXVDOgMI-V-ruNbhDV/view?usp=drive_link", shop: "https://www.shop2000.com.tw/CM%E8%A0%9F%E7%87%AD%E6%9D%90%E6%96%99/product/p39524691" },
+        104: { zh: "白茶", en: "TEA WHITE", types: ["tea", "floral"], top: "TEA 茶、BERGAMOT 佛手柑、BLACK PEPPER 黑胡椒", mid: "ROSE 玫瑰、CLOVE 丁香、JASMINE 茉莉花、OSMANTHUS 桂花", back: "MUSK 麝香、AMBER 琥珀、LABDANUM 岩玫瑰", ifra: "https://drive.google.com/file/d/1NlsdRMhMJuHT05RwDHuaJcX_T1OvHpZL/view?usp=drive_link", shop: "https://www.shop2000.com.tw/CM%E8%A0%9F%E7%87%AD%E6%9D%90%E6%96%99/product/p37550228" },
+        105: { zh: "杜桑", en: "DOSUN", types: ["floral", "woody", "milk"], top: "FRUITY 果香、GREEN 青香、LACTONIC 奶味", mid: "ROSE 玫瑰、SPICY 辛辣、JASMINE 茉莉花", back: "MUSK 麝香、WOODY 木質", ifra: "https://drive.google.com/file/d/1M-PnUs6zUT1ecVVfIfnGMnj9NTDwHxXR/view?usp=drive_link", shop: "https://www.shop2000.com.tw/CM%E8%A0%9F%E7%87%AD%E6%9D%90%E6%96%99/product/p37820403" },
+        106: { zh: "玫瑰（新款）", en: "NEW ROSE", types: ["floral", "woody"], top: "ROSE 玫瑰、MINT 薄荷、GERANIUM 天竺葵", mid: "ROSE 玫瑰、APPLE 蘋果、MUGUET 鈴蘭、JASMINE 茉莉花", back: "ROSE 玫瑰、CEDAR 雪松、VANILLA 香草、SANDALWOOD 檀香", ifra: "https://drive.google.com/file/d/1N8DxPR7y1pRjIB9hxTxAC7wW_P-h9sDR/view?usp=drive_link", shop: "https://www.shop2000.com.tw/CM%E8%A0%9F%E7%87%AD%E6%9D%90%E6%96%99/product/p37550219" },
+        107: { zh: "薰衣草", en: "LAVENDER", types: ["floral", "tea"], top: "LAVENDER 薰衣草、LAVENDIN 醒目薰衣草", mid: "MUGUET 鈴蘭、PINEAPPLE 鳳梨、LAVENDIN 醒目薰衣草", back: "MUSK 麝香、POWDERY 粉香、PATCHOULI廣藿香", ifra: "https://drive.google.com/file/d/1R3LrN2nrH5oMvt4bl1I5LrwXmCDF7BWI/view?usp=drive_link", shop: "https://www.shop2000.com.tw/CM%E8%A0%9F%E7%87%AD%E6%9D%90%E6%96%99/product/p37550230" },
+        108: { zh: "藍風鈴", en: "WOOD BELL", types: ["floral", "tea"], top: "MELON 瓜、GREEN 青香", mid: "NEROLI 苦橙、LILY OF THE VALLEY 鈴蘭、JASMINE SAMBAC 茉莉花", back: "MUSK 麝香、AMBER 琥珀", ifra: "https://drive.google.com/file/d/1HbfYKzTHSZEIww503hHqzOu2rB8tUJwl/view?usp=drive_link", shop: "https://www.shop2000.com.tw/CM%E8%A0%9F%E7%87%AD%E6%9D%90%E6%96%99/product/p37550231" },
+        109: { zh: "白麝香", en: "MUSK WHITE", types: ["floral"], top: "MUSK 麝香、YLANG YLANG依蘭依蘭", mid: "ROSE 玫瑰、MUSK 麝香、MUGUET 鈴蘭、JASMINE 茉莉花", back: "MUSK 麝香、MOSS 苔蘚、TONKA 東加豆", ifra: "https://drive.google.com/file/d/1Lc_9WWPH7eIw__9bKS0O3myhzttwlWsi/view?usp=drive_link", shop: "https://www.shop2000.com.tw/CM%E8%A0%9F%E7%87%AD%E6%9D%90%E6%96%99/product/p39524692" },
+        110: { zh: "山茶花", en: "WHITE FLORAL", types: ["floral", "woody"], top: "GREEN 青香、ALMOND 杏仁、MANDARIN 柑橘", mid: "ROSE 玫瑰、MUGUET 鈴蘭、JASMINE 茉莉花、ORANGE BLOSSOM 橙花", back: "MUSK 麝香、VANILLA 香草、VETIVER 岩蘭草", ifra: "https://drive.google.com/file/d/19x6yg7JAt3pZ60BSeQL6L7Ii8HIzvvCu/view?usp=drive_link", shop: "https://www.shop2000.com.tw/CM%E8%A0%9F%E7%87%AD%E6%9D%90%E6%96%99/product/p39859802" },
+        111: { zh: "雞蛋花", en: "FRANGIPANI 2", types: ["floral"], top: "LILY 百合、GREEN 青香、GARDENIA 梔子花", mid: "ROSE 玫瑰、MUGUET 鈴蘭、JASMINE 茉莉花、TUBEROSE 晚香玉", back: "MUSK 麝香", ifra: "https://drive.google.com/file/d/1fJkKJOjE9vUtPMHz8VyF2MBxCUysPBuT/view?usp=drive_link", shop: "https://www.shop2000.com.tw/CM%E8%A0%9F%E7%87%AD%E6%9D%90%E6%96%99/product/p39859803" },
+        112: { zh: "花漾綻放", en: "BLOOM", types: ["floral", "woody"], top: "HERBAL 草本、MUGUET 鈴蘭、BERGAMOT 佛手柑", mid: "ROSE 玫瑰、PEONY 牡丹、MUGUET 鈴蘭、JASMINE 茉莉花", back: "MUSK 麝香、AMBER 琥珀、PATCHOULI 廣藿香", ifra: "https://drive.google.com/file/d/14U1Z_Xhn2eHntA0kO6peHHLPh-SOS4Qu/view?usp=drive_link", shop: "https://www.shop2000.com.tw/CM%E8%A0%9F%E7%87%AD%E6%9D%90%E6%96%99/product/p39859804" },
+        113: { zh: "沐浴森林", en: "FOREST BATH", types: ["woody", "tea"], top: "ROSEMARY 迷迭香、GALBANUM 白松香、PINE NEEDLE 松針", mid: "MUGUET 鈴蘭、JASMINE 茉莉花、CINNAMON 肉桂", back: "MUSK 麝香、AMBER 琥珀、TONKA BEAN 零陵香豆", ifra: "https://drive.google.com/file/d/1PF8A5g0jdXGgJjY0NO-Xk2rjVhL_X4dS/view?usp=drive_link", shop: "https://www.shop2000.com.tw/CM%E8%A0%9F%E7%87%AD%E6%9D%90%E6%96%99/product/p39524693" },
+        114: { zh: "木蘭梨花", en: "MAGNOLIA & PEAR BLOSSOM", types: ["floral", "fruity", "woody"], top: "PEAR 梨、GINGER 薑、MAGNOLIA LEAVE 木蘭葉", mid: "NEROLI 苦橙、JASMINE 茉莉花、ORANGE FLOWER橙花", back: "CEDAR 雪松、AMBER 琥珀、VETIVER 岩蘭草", ifra: "https://drive.google.com/file/d/1mgeCSjTpYetogllsuSk8bMZWgCEsCd-2/view?usp=drive_link", shop: "https://www.shop2000.com.tw/CM%E8%A0%9F%E7%87%AD%E6%9D%90%E6%96%99/product/p37820390" },
+        115: { zh: "致命誘惑", en: "MALICE", types: ["tea", "floral"], top: "ARMOISE 艾草、PEPPERMINT 辣薄荷、CLARY SAGE 快樂鼠尾草", mid: "MUGUET 鈴蘭、CARDAMON 小荳蔻、YLANG YLANG 依蘭依蘭", back: "MUSK 麝香、VANILLA 香草、TONKA 東加豆", ifra: "https://drive.google.com/file/d/1Xxrklbkmsoqxt0HziHspSFiMLeM0tW-s/view?usp=drive_link", shop: "https://www.shop2000.com.tw/CM%E8%A0%9F%E7%87%AD%E6%9D%90%E6%96%99/product/p37550233" },
+        116: { zh: "叢林薄霧", en: "WOODLAND MIST", types: ["woody", "floral", "fruity"], top: "FIG 無花果、GRAPEFRUIT 柚子、CLARY SAGE 快樂鼠尾草", mid: "ROSE 玫瑰、JASMINE 茉莉花、WHITE FLORAL 白花、ORANGE FLOWER 橙花", back: "MUSK 麝香、CEDAR 雪松、AMBER 琥珀、PATCHOULI 廣藿香", ifra: "https://drive.google.com/file/d/198K3JbvK-3lCoKvmfWihwc0OtlsxPJO-/view?usp=drive_link", shop: "https://www.shop2000.com.tw/CM%E8%A0%9F%E7%87%AD%E6%9D%90%E6%96%99/product/p37550235" },
+        117: { zh: "青檸羅勒", en: "LIME BASIL", types: ["fruity", "woody", "tea"], top: "LIME 萊姆、SPEARMINT 薄荷、ROSEMARY 迷迭香", mid: "BASIL 羅勒、LILAC 紫丁香、CARAWAY 葛縷子", back: "CEDAR 雪松、SANDAL 檀香、VETIVER 岩蘭草", ifra: "https://drive.google.com/file/d/1qxHUKUmFQDhGPMtLAXh_oG-CUOAHVese/view?usp=drive_link", shop: "https://www.shop2000.com.tw/CM%E8%A0%9F%E7%87%AD%E6%9D%90%E6%96%99/product/p37820382" },
+        118: { zh: "橡苔薄荷", en: "OAKMOSS & MINT", types: ["tea", "woody"], top: "PINE 松樹、PEPPERMINT 薄荷、GALBANUM 白松香", mid: "ROSE 玫瑰、MINTY 薄荷、JASMINE 茉莉花、CINNAMON 肉桂", back: "AMBER 琥珀、VETIVER 岩蘭草、OLIBANUM 乳香", ifra: "https://drive.google.com/file/d/1SXThvHVL7tBYWHN6vHX7LIXXwOzEQWvP/view?usp=drive_link", shop: "https://www.shop2000.com.tw/CM%E8%A0%9F%E7%87%AD%E6%9D%90%E6%96%99/product/p37550234" },
+        119: { zh: "許願精靈", en: "MAGIC WISH", types: ["fruity", "floral"], top: "MANGO 芒果、CASSIS 黑醋栗、MANDARIN 柑橘", mid: "APPLE 蘋果、FREESIA 小蒼蘭、JASMINE 茉莉花", back: "MUSK 麝香、AMBER 琥珀、CEDARWOOD 雪松", ifra: "https://drive.google.com/file/d/1-AiQpBvjAK6MEl6KhaFe-jObWpaaZuMl/view?usp=drive_link", shop: "https://www.shop2000.com.tw/CM%E8%A0%9F%E7%87%AD%E6%9D%90%E6%96%99/product/p41618872" },
+        120: { zh: "梔子竹葉", en: "GARDENIA & BAMBOO LEAF", types: ["floral", "woody", "fruity"], top: "YUZU 柚子、GARDENIA 梔子花、BERGAMOT 佛手柑", mid: "ROSE 玫瑰、MUGUET 鈴蘭、JASMINE 茉莉花、BLACKCURRANT 黑醋栗", back: "MUSK 麝香、AMBER 琥珀、SANDALWOOD 檀香", ifra: "https://drive.google.com/file/d/14867iatU-39dLuLm7Zp4e9WPHyCrnwny/view?usp=drive_link", shop: "https://www.shop2000.com.tw/CM%E8%A0%9F%E7%87%AD%E6%9D%90%E6%96%99/product/p41618871" },
+        121: { zh: "灰銀玉瑰", en: "DUSTY ROSE", types: ["floral", "woody"], top: "GREEN 青香、FRUITY 果香、BERGAMOT 佛手柑", mid: "ORRIS 鳶尾花、JASMINE 茉莉花、BULGARI ROSE 保加利亞玫瑰", back: "MUSK 麝香、AMBER 琥珀、WOODY 木質", ifra: "https://drive.google.com/file/d/1rQa34MAu9q9i4q9QSai2S_nEj_RQoXVe/view?usp=drive_link", shop: "https://www.shop2000.com.tw/CM%E8%A0%9F%E7%87%AD%E6%9D%90%E6%96%99/product/p37550232" },
+        122: { zh: "粉紅百香果", en: "PINK PASSIONFRUIT", types: ["fruity", "floral", "milk"], top: "GREEN 青香、GUAVA 番石榴、REDCURRANT 紅醋栗", mid: "ROSE 玫瑰、GUAVA 番石榴、JASMINE 茉莉花、REDCURRANT 紅醋栗", back: "FRUITY 果香、GUAVA 番石榴、CARAMEL 焦糖", ifra: "https://drive.google.com/file/d/1ZCKbAm2kCB_TJUD1pkGkn34exh5zUEj8/view?usp=drive_link", shop: "https://www.shop2000.com.tw/CM%E8%A0%9F%E7%87%AD%E6%9D%90%E6%96%99/product/p41618873" },
+        123: { zh: "海鹽鼠尾草", en: "WOOD SAGE", types: ["tea", "woody", "floral"], top: "GREEN 青香、GRAPEFRUIT 柚子、CLARY SAGE 快樂鼠尾草", mid: "ROSE 玫瑰、JASMINE 茉莉花、ORANGE FLOWER 橙花、LILY OF THE VALLEY 鈴蘭", back: "MUSK 麝香、AMBER 琥珀、PATCHOULI 廣藿香", ifra: "https://drive.google.com/file/d/1f4ENhJ9c7cqeTb-Trq9TSzopjw0u-miB/view?usp=drive_link", shop: "https://www.shop2000.com.tw/CM%E8%A0%9F%E7%87%AD%E6%9D%90%E6%96%99/product/p37550236" },
+        124: { zh: "杏桃花蜂蜜", en: "PEACH BLOSSOM", types: ["fruity", "floral"], top: "LEMON 檸檬、NECTARINE 甜桃、BLACK CURRANT 黑醋栗", mid: "LILY 百合、WHITE FLORAL 白花、REDCURRANT 紅醋栗", back: "PEACH 桃、MUSK 麝香、VETIVER 岩蘭草", ifra: "https://drive.google.com/file/d/1Hodl2kuuSIRACL5MPxYjOPjajDh4YhJU/view?usp=drive_link", shop: "https://www.shop2000.com.tw/CM%E8%A0%9F%E7%87%AD%E6%9D%90%E6%96%99/product/p37820391" },
+        125: { zh: "橡木紅醋栗", en: "OAK REDCURRANT", types: ["fruity", "woody", "floral"], top: "CYPRESS 柏、PINK PEPPER 紅胡椒、REDCURRANT 紅醋栗", mid: "ROSE 玫瑰、MAGNOLIA 木蘭、GERANIUM 天竺葵", back: "MUSK 麝香、AMBER 琥珀、PATCHOULI 廣藿香", ifra: "https://drive.google.com/file/d/1plxh80PpvX-o1RQYpASjb5Ko-uMzH64J/view?usp=drive_link", shop: "https://www.shop2000.com.tw/CM%E8%A0%9F%E7%87%AD%E6%9D%90%E6%96%99/product/p37820431" },
+        126: { zh: "黑琥珀牡丹", en: "DARK AMBER & PEONY", types: ["floral", "woody", "fruity"], top: "SAFFRON 番紅花、CYCLAMEN 仙客來、PINE NEEDLE 松針", mid: "LILY 百合、JASMINE 茉莉花、PINEAPPLE 鳳梨、GUAIACWOOD 癒創木", back: "PEACH 桃、MUSK 麝香、SANDAL 檀香、PATCHOULI 廣藿香", ifra: "https://drive.google.com/file/d/1fX98ogr_V6sTB4tOvE8FJH0L9ZF-tycz/view?usp=drive_link", shop: "https://www.shop2000.com.tw/CM%E8%A0%9F%E7%87%AD%E6%9D%90%E6%96%99/product/p37820384" },
+        127: { zh: "冬日梨香青檸", en: "WINTER PEAR & LIME", types: ["fruity", "floral", "milk"], top: "PEAR 梨、LEMON 檸檬、ORANGE 橘子", mid: "MUGUET 鈴蘭、JASMINE 茉莉花、PINEAPPLE 鳳梨", back: "MUSK 麝香、CARAMEL 焦糖、SANDALWOOD 檀香", ifra: "https://drive.google.com/file/d/1XEgxr69fEpJoUkrHgSMRu3sIkQdWGwQD/view?usp=drive_link", shop: "https://www.shop2000.com.tw/CM%E8%A0%9F%E7%87%AD%E6%9D%90%E6%96%99/product/p37550251" },
+        128: { zh: "黑莓冬季辛香", en: "BLACKBERRY & WINTER SPICE", types: ["fruity", "woody", "milk"], top: "PINE BALSAM 松針、STRAWBERRY 草莓", mid: "CLOVE LEAF 丁香葉、PINE BALSAM 松針、STRAWBERRY 草莓、CINNAMON LEAF 肉桂葉", back: "TONKA 東加豆、CARAMEL 焦糖、CEDARWOOD 雪松", ifra: "https://drive.google.com/file/d/1YvI36dCsTK0GS9qqST-4Wu49QrOaFYLT/view?usp=drive_link", shop: "https://www.shop2000.com.tw/CM%E8%A0%9F%E7%87%AD%E6%9D%90%E6%96%99/product/p37550252" },
+        129: { zh: "伯爵茶小黃瓜", en: "TEA AND CUCUMBER", types: ["tea", "floral", "woody"], top: "TEA 茶、GRAPEFRUIT 柚子、PETITGRAIN 苦橙葉", mid: "ROSE 玫瑰、JASMINE 茉莉花、CLARY SAGE 快樂鼠尾草", back: "MUSK 麝香、AMBER 琥珀、VERAMOSS 橡苔", ifra: "https://drive.google.com/file/d/1-oc8pBuOLB1-UVuttnex6POEQIT7Juv6/view?usp=drive_link", shop: "https://www.shop2000.com.tw/CM%E8%A0%9F%E7%87%AD%E6%9D%90%E6%96%99/product/p37820386" },
+        130: { zh: "黑琥珀野薑花", en: "AMBER & GINGER LILY", types: ["floral", "woody", "tea"], top: "GINGER 薑、CARDAMON 小荳蔻、CLARY SAGE 快樂鼠尾草", mid: "ROSE 玫瑰、JASMINE 茉莉花、WATER LILY 睡蓮", back: "MUSK 麝香、AMBER 琥珀、VETIVER 岩蘭草", ifra: null, shop: null },
+        131: { zh: "無花果黑醋栗", en: "FIG GREEN", types: ["tea", "woody", "milk"], top: "FIG 無花果、GREEN 青香", mid: "PINE 松樹、JASMINE 茉莉花、CYCLAMEN 仙客來", back: "AMBER 琥珀、CEDAR 雪松、COCONUT 椰子", ifra: "https://drive.google.com/file/d/1O4czZMTnBavQPy7lCYGIPspbkqSO0qZD/view?usp=drive_link", shop: "https://www.shop2000.com.tw/CM%E8%A0%9F%E7%87%AD%E6%9D%90%E6%96%99/product/p47956018" },
+        132: { zh: "英國梨小蒼蘭", en: "PEAR & FRESSIA", types: ["fruity", "floral", "woody"], top: "PEAR 梨、LEMON 檸檬、ORANGE 橘子", mid: "ROSE 玫瑰、FREESIA 小蒼蘭、JASMINE 茉莉花、LILY OF THE VALLEY 鈴蘭", back: "MUSK 麝香、AMBER 琥珀、PATCHOULI 廣藿香", ifra: "https://drive.google.com/file/d/1Gh3e1yEea5qfDYrzZxZg3XsF-TgTwvWq/view?usp=drive_link", shop: "https://www.shop2000.com.tw/CM%E8%A0%9F%E7%87%AD%E6%9D%90%E6%96%99/product/p41618874" },
+        133: { zh: "鳶尾花", en: "IRIS LADY", types: ["floral", "woody"], top: "ORANGE 橘子、GRAPEFRUIT 柚子、CARROT SEED 胡蘿蔔籽", mid: "ROSE 玫瑰、MUGUET 鈴蘭、JASMINE 茉莉花、YLANG YLANG 依蘭依蘭", back: "MUSK 麝香、VANILLA 香草、VETIVER 岩蘭草", ifra: "https://drive.google.com/file/d/1B4yzwXheXvqV2cRlse-N6d4JOj38CDFI/view?usp=drive_link", shop: "https://www.shop2000.com.tw/CM%E8%A0%9F%E7%87%AD%E6%9D%90%E6%96%99/product/p39524690" },
+        134: { zh: "感官之水", en: "SENSE", types: ["floral", "woody", "tea"], top: "LEMON 檸檬、PEPPERMINT 薄荷、JUNIPER BERRY 杜松子", mid: "ROSE 玫瑰、MUGUET 鈴蘭、JASMINE 茉莉花、ORANGE BLOSSOM 橙花", back: "MUSK 麝香、AMBER 琥珀、CEDARWOOD 雪松", ifra: "https://drive.google.com/file/d/1vx_XKlMxXtdEM3645d1T_sbKpHKx5Uj-/view?usp=drive_link", shop: "https://www.shop2000.com.tw/CM%E8%A0%9F%E7%87%AD%E6%9D%90%E6%96%99/product/p37820385" },
+        135: { zh: "黑石榴", en: "WOODFRUIT", types: ["fruity", "woody", "floral"], top: "MANDARIN 柑橘、WATERMELON 西瓜、POMEGRANATE 紅石榴", mid: "CLOVE 丁香、ELEMI 欖香脂、JASMINE 茉莉花", back: "MUSK 麝香、AMBER 琥珀、CEDARWOOD 雪松", ifra: "https://drive.google.com/file/d/1TQtmUXyUZZPUv6RZmSLn2EGoa98TDAWx/view?usp=drive_link", shop: "https://www.shop2000.com.tw/CM%E8%A0%9F%E7%87%AD%E6%9D%90%E6%96%99/product/p47956021" },
+        136: { zh: "忍冬印蒿", en: "HONEYSUCKLE", types: ["floral", "fruity", "woody"], top: "APPLE 蘋果、LEMON 檸檬、HONEY 蜂蜜、CASSIS 黑醋栗", mid: "ROSE 玫瑰、JASMINE 茉莉花、TUBEROSE 晚香玉、LILY OF THE VALLEY 鈴蘭", back: "MUSK 麝香、AMBER 琥珀、PATCHOULI 廣藿香", ifra: "https://drive.google.com/file/d/1NAny8sh2b98qHBk-2tI3vZ0no2aFl1ot/view?usp=drive_link", shop: "https://www.shop2000.com.tw/CM%E8%A0%9F%E7%87%AD%E6%9D%90%E6%96%99/product/p39859805" },
+        137: { zh: "黑莓月桂葉", en: "BAY BLACKBERRY", types: ["fruity", "woody", "tea"], top: "GREEN 青香、CITRUS 柑橘、CASSIS 黑醋栗", mid: "JASMINE 茉莉花、WHITE LILY 白百合", back: "MUSK 麝香、MOSS 苔蘚、SANDAL 檀香", ifra: null, shop: null },
+        138: { zh: "紅火木香", en: "WOOD FIRE", types: ["woody", "floral"], top: "CYPRESS 柏、ELEMI 欖香脂、GRAPEFRUIT 柚子", mid: "JASMINE 茉莉花、PATCHOULI 廣藿香、GUAIACWOOD 癒創木", back: "MUSK 麝香、FLORAL 花香、VETIVER 岩蘭草、BENZOIN 安息香", ifra: "https://drive.google.com/file/d/1NTi8xRsGfs2yHTu1_2s8RD2kBQ8afIBa/view?usp=drive_link", shop: "https://www.shop2000.com.tw/CM%E8%A0%9F%E7%87%AD%E6%9D%90%E6%96%99/product/p37820388" },
+        139: { zh: "玫瑰之水", en: "ROSE WATER", types: ["floral"], top: "CASSIS 黑醋栗、BERGAMOT 佛手柑、PETITGRAIN 苦橙葉", mid: "LILY 百合、ROSE DE MAI 法國千葉玫瑰、ROSE BULGARIAN 保加利亞玫瑰", back: "MUSK 麝香、AMBER 琥珀", ifra: "https://drive.google.com/file/d/1jTFgdjTvEzfGtGi0VhEuRyZ2u8Zz5w7y/view?usp=drive_link", shop: "https://www.shop2000.com.tw/CM%E8%A0%9F%E7%87%AD%E6%9D%90%E6%96%99/product/p37820402" },
+        140: { zh: "酥油", en: "MILK WHITE", types: ["milk"], top: "MILK 牛奶", mid: "MILK 牛奶", back: "MILK 牛奶、VANILLA 香草", ifra: "https://drive.google.com/file/d/1UDFM-qOg_ANAWClJWzYwP0VR3lcC-xl6/view?usp=drive_link", shop: "https://www.shop2000.com.tw/CM%E8%A0%9F%E7%87%AD%E6%9D%90%E6%96%99/product/p47956019" },
+        141: { zh: "橘子蘇打", en: "ORANGE SODA", types: ["fruity", "milk", "floral"], top: "ORANGE 橘子、SPARKLING 氣泡、CITRONELLA 香茅", mid: "ROSE 玫瑰、FRUITY 果香、CARAMEL 焦糖", back: "PEACH 桃、VANILLA 香草", ifra: "https://drive.google.com/file/d/1IW542v2reV3midT-B68hAomwUBlOAQ2U/view?usp=drive_link", shop: "https://www.shop2000.com.tw/CM%E8%A0%9F%E7%87%AD%E6%9D%90%E6%96%99/product/p50947433" },
+        142: { zh: "流水之歌", en: "NORIA", types: ["fruity", "floral", "woody"], top: "APPLE 蘋果、ORANGE 橘子、BEWBERRY 露莓", mid: "ROSE 玫瑰、MUGUET 鈴蘭、JASMINE 茉莉花", back: "MUSK 麝香、VETIVER 岩蘭草、SANDALWOOD 檀香", ifra: null, shop: null },
+        143: { zh: "小蒼蘭", en: "FREESIA", types: ["floral", "fruity", "woody"], top: "PEAR 梨、LEMON 檸檬、ORANGE 橘子", mid: "ROSE 玫瑰、FREESIA 小蒼蘭、JASMINE 茉莉花", back: "MUSK 麝香、AMBER 琥珀、PATCHOULI 廣藿香", ifra: "https://drive.google.com/file/d/1bdno2XxDgSXSjPNi7_GkXiW6aKxlQxsx/view?usp=drive_link", shop: "https://www.shop2000.com.tw/CM%E8%A0%9F%E7%87%AD%E6%9D%90%E6%96%99/product/p48825029" },
+        144: { zh: "綠茶", en: "TEA GREEN", types: ["tea", "floral", "woody"], top: "LIME 萊姆、GREEN TEA 綠茶、ROSEWOOD 紅木、MANDARIN 柑橘", mid: "MUGUET 鈴蘭、JASMINE 茉莉花、CYCLAMEN 仙客來、YLANG YLANG 依蘭依蘭", back: "MUSK 麝香、AMBER 琥珀、OLIBANUM 乳香、PATCHOULI 廣藿香", ifra: "https://drive.google.com/file/d/1sohP7XPk0T7BPcO7Rc4G0rahCErOtIAT/view?usp=drive_link", shop: "https://www.shop2000.com.tw/CM%E8%A0%9F%E7%87%AD%E6%9D%90%E6%96%99/product/p47956020" },
+        145: { zh: "篝火之夜", en: "BONFIRE", types: ["woody", "tea"], top: "SMOKE WOOD 煙燻", mid: "CEDAR 雪松、LEATHER 皮革、FRANKINCENSE 乳香", back: "MUSK 麝香、AMBER 琥珀、GUAIACWOOD 癒創木", ifra: "https://drive.google.com/file/d/1plIGHyAU2NaEdHQCI06_vb2P1Z4dcb3L/view?usp=drive_link", shop: "https://www.shop2000.com.tw/CM%E8%A0%9F%E7%87%AD%E6%9D%90%E6%96%99/product/p53695727" },
+        146: { zh: "松針檀木", en: "TAM WOOD", types: ["woody", "tea"], top: "PINE NEEDLE 松針、ROSEMARY 迷迭香、EUCALYPTUS 尤加利", mid: "CUMIN 孜然、ELEMI 欖香脂、MYRTLE 番櫻桃", back: "AMBER 琥珀、CEDARWOOD 雪松、CABREUVA 巴西檀木", ifra: "https://drive.google.com/file/d/10-qWbXk5qcmrUHxR9gGQ46X3Wc-HtSXn/view?usp=drive_link", shop: "https://www.shop2000.com.tw/CM%E8%A0%9F%E7%87%AD%E6%9D%90%E6%96%99/product/p53695728" },
+        147: { zh: "夢幻糖果", en: "FANTASTIC CANDY", types: ["milk", "floral", "fruity"], top: "MUSK 麝香、PRUME 洋李乾、BERGAMOT 佛手柑、CHAMOMILE 洋甘菊", mid: "MUSK 麝香、FREESIA 小蒼蘭、JASMINE 茉莉花、ORANGE FLOWER 橙花", back: "MUSK 麝香、CEDAR 雪松、PEACH 桃子、VANILLA 香草", ifra: "https://drive.google.com/file/d/1g8FZHw0HNcXyYgEJn2JpY07pzzKkrEpC/view?usp=drive_link", shop: "https://www.shop2000.com.tw/CM%E8%A0%9F%E7%87%AD%E6%9D%90%E6%96%99/product/p55299486" },
+        148: { zh: "美味旋律", en: "SCRUMPTIOUS", types: ["fruity", "floral", "milk", "tea"], top: "BASIL 羅勒、APPLE 蘋果、GREEN 青香、GRAPEFRUIT 柚子", mid: "ROSE 玫瑰、MUGUET 鈴蘭、FREESIA 小蒼蘭、JASMINE 茉莉花", back: "MUSK 麝香、PEACH 桃子、AMBER 琥珀、VANILLA 香草", ifra: "https://drive.google.com/file/d/1fn043pwqjMe2Zm-jPSOals6RhqINkVFG/view?usp=drive_link", shop: "https://www.shop2000.com.tw/CM%E8%A0%9F%E7%87%AD%E6%9D%90%E6%96%99/product/p55299497" }
+    };
+
+    // ============================================================
+    // 地圖配置
+    // ============================================================
+    const layout = [
+        { range: [145, 148], count: 11 },
+        { range: [134, 144], count: 11 },
+        { range: [123, 133], count: 11 },
+        { range: [112, 122], count: 11 },
+        { range: [101, 111], count: 11 }
+    ];
+
+    // ============================================================
+    // 狀態管理
+    // ============================================================
+    const filterState = { search: '', type: 'all', noteScope: 'all' };
+    let lastFocusedSlot = null;
+    let compareMode = false;
+    const compareSet = new Set();
+
+    // ============================================================
+    // 工具函式
+    // ============================================================
+    function debounce(fn, delay) {
+        let timer;
+        return (...args) => { clearTimeout(timer); timer = setTimeout(() => fn(...args), delay); };
+    }
+
+    // ============================================================
+    // 新功能 1：依前中後味搜尋
+    // ============================================================
+    function matchesSearch(data, id, searchVal, scope) {
+        if (searchVal === '') return true;
+        const nameMatch = data.zh.toLowerCase().includes(searchVal) || String(id).includes(searchVal);
+        if (scope === 'all') {
+            return nameMatch
+                || (data.top  || '').toLowerCase().includes(searchVal)
+                || (data.mid  || '').toLowerCase().includes(searchVal)
+                || (data.back || '').toLowerCase().includes(searchVal);
+        }
+        if (scope === 'top')  return (data.top  || '').toLowerCase().includes(searchVal);
+        if (scope === 'mid')  return (data.mid  || '').toLowerCase().includes(searchVal);
+        if (scope === 'back') return (data.back || '').toLowerCase().includes(searchVal);
+        return nameMatch;
+    }
+
+    function applyFilters() {
+        const { search, type, noteScope } = filterState;
+        let visibleCount = 0;
+        const total = Object.keys(fragranceData).length;
+
+        // 地圖格子
+        document.querySelectorAll('.slot.active').forEach(slot => {
+            const id    = Number(slot.dataset.id);
+            const data  = fragranceData[id];
+            const types = JSON.parse(slot.dataset.types);
+            const okSearch = matchesSearch(data, id, search, noteScope);
+            const okType   = type === 'all' || types.includes(type);
+            if (okSearch && okType) {
+                slot.classList.remove('dimmed');
+                slot.classList.toggle('highlight', search !== '' && okSearch);
+                visibleCount++;
+            } else {
+                slot.classList.add('dimmed');
+                slot.classList.remove('highlight');
+            }
+        });
+
+        // 清單卡片
+        document.querySelectorAll('.list-card').forEach(card => {
+            const id    = Number(card.dataset.id);
+            const data  = fragranceData[id];
+            const types = JSON.parse(card.dataset.types);
+            const okSearch = matchesSearch(data, id, search, noteScope);
+            const okType   = type === 'all' || types.includes(type);
+            if (okSearch && okType) {
+                card.classList.remove('dimmed');
+                card.classList.toggle('highlight', search !== '' && okSearch);
+            } else {
+                card.classList.add('dimmed');
+                card.classList.remove('highlight');
+            }
+        });
+
+        const countEl = document.getElementById('searchResultCount');
+        countEl.textContent = (search === '' && type === 'all')
+            ? ''
+            : `顯示 ${visibleCount || document.querySelectorAll('.list-card:not(.dimmed)').length} / ${total} 項香精`;
+    }
+
+    // ============================================================
+    // 地圖渲染
+    // ============================================================
+    function renderMap() {
+        const mapRoot = document.getElementById('map-root');
+        mapRoot.innerHTML = '';
+
+        layout.forEach(row => {
+            for (let i = 0; i < row.count; i++) {
+                const slotDiv  = document.createElement('div');
+                const currentId = row.range[0] + i <= row.range[1] ? row.range[0] + i : null;
+
+                if (currentId && fragranceData[currentId]) {
+                    const data = fragranceData[currentId];
+                    slotDiv.className = 'slot active';
+                    slotDiv.dataset.id    = String(currentId);
+                    slotDiv.dataset.name  = data.zh;
+                    slotDiv.dataset.types = JSON.stringify(data.types);
+                    slotDiv.setAttribute('role', 'listitem');
+                    slotDiv.setAttribute('tabindex', '0');
+                    slotDiv.setAttribute('aria-label', `${currentId} ${data.zh}，點擊查看詳情`);
+                    slotDiv.innerHTML = `<span class="id-badge">${currentId}</span><span class="name-zh">${data.zh}</span>`;
+
+                    slotDiv.addEventListener('click', () => handleSlotClick(currentId, slotDiv));
+                    slotDiv.addEventListener('keydown', (e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            handleSlotClick(currentId, slotDiv);
+                        }
+                    });
+                } else {
+                    slotDiv.className = 'slot empty bg-slate-50 border-dashed opacity-40';
+                    slotDiv.setAttribute('role', 'listitem');
+                    slotDiv.setAttribute('aria-hidden', 'true');
+                }
+                mapRoot.appendChild(slotDiv);
+            }
+        });
+
+        lucide.createIcons();
+        applyFilters();
+    }
+
+    // ============================================================
+    // 清單視圖渲染（手機）
+    // ============================================================
+    const tagLabels = { floral:'🌸 花香', woody:'🌿 木質', fruity:'🍑 果香', tea:'🍃 茶香', milk:'🍮 奶甜' };
+
+    function renderList() {
+        const root = document.getElementById('list-root');
+        root.innerHTML = '';
+        Object.entries(fragranceData).forEach(([id, data]) => {
+            const numId  = Number(id);
+            const card   = document.createElement('div');
+            card.className  = 'list-card';
+            card.dataset.id    = id;
+            card.dataset.types = JSON.stringify(data.types);
+            card.setAttribute('role', 'listitem');
+            card.setAttribute('tabindex', '0');
+            card.setAttribute('aria-label', `${id} ${data.zh}，點擊查看詳情`);
+
+            const tagHtml = data.types.map(t =>
+                `<span class="list-tag tag-${t}">${tagLabels[t] || t}</span>`
+            ).join('');
+
+            card.innerHTML = `
+                <span class="list-num">${id}</span>
+                <div class="list-divider"></div>
+                <div class="list-info">
+                    <div class="list-name-zh">${data.zh}</div>
+                    <div class="list-name-en">${data.en}</div>
+                    <div class="list-tags">${tagHtml}</div>
+                </div>
+                <button class="list-heart-btn" onclick="event.stopPropagation(); toggleWish(${numId})" aria-label="加入收藏">
+                    <svg class="list-heart-icon" width="18" height="18" viewBox="0 0 24 24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                    </svg>
+                </button>`;
+
+            card.addEventListener('click', () => { lastFocusedSlot = card; handleSlotClick(numId, card); });
+            card.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); handleSlotClick(numId, card); }
+            });
+            root.appendChild(card);
+        });
+        applyFilters();
+    }
+
+    // ── 視圖切換（手機地圖 / 清單）──
+    let mobileView = 'list'; // 'list' | 'map'
+    function initViewToggle() {
+        const btn = document.getElementById('viewToggleBtn');
+        if (!btn) return;
+        btn.addEventListener('click', () => {
+            mobileView = mobileView === 'list' ? 'map' : 'list';
+            applyMobileView();
+        });
+    }
+    function applyMobileView() {
+        const mapEl   = document.getElementById('map-root');
+        const listEl  = document.getElementById('list-root');
+        const iconEl  = document.getElementById('viewToggleIcon');
+        const labelEl = document.getElementById('viewToggleLabel');
+        if (mobileView === 'map') {
+            mapEl.classList.add('mobile-map-visible');
+            listEl.style.display = 'none';
+            labelEl.textContent  = '清單';
+            iconEl.setAttribute('data-lucide', 'list');
+        } else {
+            mapEl.classList.remove('mobile-map-visible');
+            listEl.style.display = '';
+            labelEl.textContent  = '地圖';
+            iconEl.setAttribute('data-lucide', 'map');
+        }
+        lucide.createIcons();
+    }
+
+    // ============================================================
+    // 新功能 2：比較模式
+    // ============================================================
+    function handleSlotClick(id, slotEl) {
+        if (compareMode) { toggleCompareItem(id, slotEl); }
+        else { lastFocusedSlot = slotEl; openModal(id); }
+    }
+
+    function toggleCompareItem(id, slotEl) {
+        if (compareSet.has(id)) {
+            compareSet.delete(id);
+            slotEl.classList.remove('selected-compare');
+        } else {
+            if (compareSet.size >= 3) return;
+            compareSet.add(id);
+            slotEl.classList.add('selected-compare');
+        }
+        updateCompareBar();
+    }
+
+    function updateCompareBar() {
+        const chipsEl = document.getElementById('compareChips');
+        const doBtn   = document.getElementById('doCompareBtn');
+        const hintEl  = document.getElementById('compareHint');
+
+        chipsEl.innerHTML = '<span class="text-sm text-slate-400 font-semibold">已選：</span>';
+        compareSet.forEach(id => {
+            const chip = document.createElement('div');
+            chip.className = 'compare-chip';
+            chip.innerHTML = `<span>${id} ${fragranceData[id].zh}</span>
+                <button onclick="removeCompareItem(${id})" aria-label="移除 ${fragranceData[id].zh}">✕</button>`;
+            chipsEl.appendChild(chip);
+        });
+
+        const count = compareSet.size;
+        hintEl.textContent = count >= 3 ? '已達上限' : `還可選 ${3 - count} 瓶`;
+        doBtn.disabled     = count < 2;
+    }
+
+    function removeCompareItem(id) {
+        compareSet.delete(id);
+        const slot = document.querySelector(`.slot[data-id="${id}"]`);
+        if (slot) slot.classList.remove('selected-compare');
+        updateCompareBar();
+    }
+
+    function enterCompareMode() {
+        compareMode = true;
+        const btn = document.getElementById('compareModeBtn');
+        btn.classList.add('bg-indigo-500', 'text-white', 'border-indigo-500');
+        btn.setAttribute('aria-pressed', 'true');
+        document.getElementById('compareBar').classList.add('show');
+        document.body.classList.add('compare-active');
+        updateCompareBar();
+    }
+
+    function exitCompareMode() {
+        compareMode = false;
+        compareSet.clear();
+        document.querySelectorAll('.slot.selected-compare').forEach(s => s.classList.remove('selected-compare'));
+        const btn = document.getElementById('compareModeBtn');
+        btn.classList.remove('bg-indigo-500', 'text-white', 'border-indigo-500');
+        btn.setAttribute('aria-pressed', 'false');
+        document.getElementById('compareBar').classList.remove('show');
+        document.body.classList.remove('compare-active');
+    }
+
+    function openCompareModal() {
+        const cards   = document.getElementById('compareCards');
+        cards.innerHTML = '';
+        const noteKeys = [
+            { key: 'top',  label: '前味 Top Note',   icon: '💨' },
+            { key: 'mid',  label: '中味 Middle Note', icon: '❤️' },
+            { key: 'back', label: '後味 Base Note',   icon: '⚓' },
+        ];
+        compareSet.forEach(id => {
+            const d    = fragranceData[id];
+            const card = document.createElement('div');
+            card.className = 'compare-card';
+            card.innerHTML = `
+                <div class="flex items-center gap-2 mb-3">
+                    <span class="bg-orange-500 text-white text-xs font-black px-2 py-0.5 rounded-full">NO. ${id}</span>
+                    <span class="font-black text-slate-800 text-base leading-tight">${d.zh}</span>
+                </div>
+                <p class="text-xs text-slate-400 font-semibold uppercase tracking-widest mb-3">${d.en}</p>
+                ${noteKeys.map(n => `
+                <div class="note-row">
+                    <div class="note-label">${n.icon} ${n.label}</div>
+                    <div class="note-val">${d[n.key] || '尚無資料'}</div>
+                </div>`).join('')}
+                <div class="mt-4 flex gap-2">
+                    ${d.shop ? `<a href="${d.shop}" target="_blank" rel="noopener"
+                        class="flex-1 text-center shopee-btn text-white text-xs font-bold py-2 rounded-xl">購買</a>` : ''}
+                    <button onclick="openQrModal(${id})"
+                        class="flex-1 text-center border border-slate-200 text-slate-500 text-xs font-bold py-2 rounded-xl hover:bg-slate-50 transition">
+                        QR Code
+                    </button>
+                </div>`;
+            cards.appendChild(card);
+        });
+        document.getElementById('compareModal').classList.add('show');
+        lucide.createIcons();
+    }
+
+    function closeCompareModal() {
+        document.getElementById('compareModal').classList.remove('show');
+    }
+
+    // ============================================================
+    // 新功能 3：QR Code 掃描直達
+    // ============================================================
+    function getPageUrlWithId(id) {
+        const url = new URL(window.location.href);
+        url.searchParams.set('id', id);
+        return url.toString();
+    }
+
+    function openQrModal(id) {
+        const data = fragranceData[id];
+        if (!data) return;
+        closeCompareModal();
+
+        const targetUrl = getPageUrlWithId(id);
+        const qrApiUrl  = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(targetUrl)}`;
+        document.getElementById('qr-name').textContent = `NO.${id}  ${data.zh}`;
+        document.getElementById('qr-container').innerHTML =
+            `<img src="${qrApiUrl}" alt="QR Code for ${data.zh}" width="200" height="200" class="rounded-xl border border-slate-100 shadow">`;
+        document.getElementById('qrModal').classList.add('show');
+    }
+
+    function closeQrModal() {
+        document.getElementById('qrModal').classList.remove('show');
+    }
+
+    function handleUrlParam() {
+        const params = new URLSearchParams(window.location.search);
+        const id     = parseInt(params.get('id'));
+        if (id && fragranceData[id]) {
+            setTimeout(() => openModal(id), 100);
+        }
+    }
+
+    // ============================================================
+    // 主詳情彈窗
+    // ============================================================
+    function openModal(id) {
+        const data = fragranceData[id];
+        if (!data) return;
+
+        document.getElementById('m-code').innerText    = `NO. ${id}`;
+        document.getElementById('m-name-zh').innerText = data.zh;
+        document.getElementById('m-name-en').innerText = data.en || '';
+        document.getElementById('m-top').innerText     = data.top  || '尚無資料';
+        document.getElementById('m-mid').innerText     = data.mid  || '尚無資料';
+        document.getElementById('m-back').innerText    = data.back || '尚無資料';
+        document.getElementById('m-qr-btn') && (document.getElementById('m-qr-btn').onclick = () => { closeModal(); openQrModal(id); });
+
+        const ifraBtn = document.getElementById('m-ifra');
+        const shopBtn = document.getElementById('m-shop');
+        const hasIfra = !!data.ifra;
+        const hasShop = !!data.shop;
+
+        ifraBtn.href      = hasIfra ? data.ifra : '#';
+        ifraBtn.className = hasIfra ? 'action-btn' : 'action-btn disabled-link';
+        ifraBtn.setAttribute('aria-disabled', String(!hasIfra));
+
+        shopBtn.href      = hasShop ? data.shop : '#';
+        shopBtn.className = hasShop ? 'action-btn primary' : 'action-btn disabled-link';
+        shopBtn.setAttribute('aria-disabled', String(!hasShop));
+
+        // mini-map：收起重置
+        closeMinimap();
+        renderMinimap(id);
+
+        const modal = document.getElementById('fragranceModal');
+        modal.classList.add('show');
+        modal.querySelector('button[aria-label="關閉彈窗"]').focus();
+        modal._escHandler = (e) => { if (e.key === 'Escape') closeModal(); };
+        document.addEventListener('keydown', modal._escHandler);
+    }
+
+    function closeModal() {
+        const modal = document.getElementById('fragranceModal');
+        modal.classList.remove('show');
+        document.removeEventListener('keydown', modal._escHandler);
+        if (lastFocusedSlot) { lastFocusedSlot.focus(); lastFocusedSlot = null; }
+    }
+
+    // ============================================================
+    // Mini-map：試聞區位置
+    // ============================================================
+    function renderMinimap(targetId) {
+        const grid = document.getElementById('minimap-grid');
+        grid.innerHTML = '';
+
+        // 找出 targetId 在 layout 中的位置
+        let targetRow = -1, targetCol = -1;
+        layout.forEach((row, rowIdx) => {
+            for (let c = 0; c < row.count; c++) {
+                const cellId = row.range[0] + c <= row.range[1] ? row.range[0] + c : null;
+                if (cellId === targetId) { targetRow = rowIdx; targetCol = c; }
+            }
+        });
+
+        layout.forEach((row, rowIdx) => {
+            for (let c = 0; c < row.count; c++) {
+                const cellId = row.range[0] + c <= row.range[1] ? row.range[0] + c : null;
+                const cell   = document.createElement('div');
+                const isTarget = (cellId === targetId);
+
+                if (cellId && fragranceData[cellId]) {
+                    cell.className = isTarget ? 'mm-cell mm-target' : 'mm-cell mm-active';
+                    if (isTarget) cell.textContent = cellId;
+                } else {
+                    cell.className = 'mm-cell mm-empty';
+                }
+                grid.appendChild(cell);
+            }
+        });
+
+        // 顯示文字定位說明（由下往上：第1排=最靠近入口那排）
+        const rowFromBottom = layout.length - targetRow;
+        const colLabel = targetCol + 1;
+        const rowNames = ['最靠近入口', '第2排', '第3排', '第4排', '最後一排'];
+        document.getElementById('minimap-location-text').textContent =
+            `📍 位於第 ${rowFromBottom} 排（${rowNames[targetRow] || ''}）、由左數第 ${colLabel} 個`;
+    }
+
+    function toggleMinimap() {
+        const wrap     = document.getElementById('minimap-wrap');
+        const toggle   = document.getElementById('minimap-toggle');
+        const chevron  = document.getElementById('minimap-chevron');
+        const isOpen   = wrap.classList.contains('open');
+        wrap.classList.toggle('open', !isOpen);
+        toggle.setAttribute('aria-expanded', String(!isOpen));
+        chevron.style.transform = isOpen ? 'rotate(0deg)' : 'rotate(180deg)';
+        if (!isOpen) lucide.createIcons();
+    }
+
+    function closeMinimap() {
+        const wrap    = document.getElementById('minimap-wrap');
+        const toggle  = document.getElementById('minimap-toggle');
+        const chevron = document.getElementById('minimap-chevron');
+        wrap.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+        if (chevron) chevron.style.transform = 'rotate(0deg)';
+    }
+
+    // ============================================================
+    // 事件繫結
+    // ============================================================
+    document.addEventListener('DOMContentLoaded', () => {
+        renderMap();
+        renderList();
+        initViewToggle();
+        applyMobileView();
+        handleUrlParam();
+
+        document.querySelector('[data-type="all"]').classList.add('active-filter');
+        document.querySelector('[data-type="all"]').setAttribute('aria-pressed', 'true');
+
+        // 搜尋框
+        document.getElementById('searchInput').addEventListener('input', debounce((e) => {
+            filterState.search = e.target.value.toLowerCase().trim();
+            applyFilters();
+            document.getElementById('searchClearBtn').classList.toggle('visible', e.target.value.length > 0);
+        }, 200));
+        document.getElementById('searchClearBtn').addEventListener('click', () => {
+            document.getElementById('searchInput').value = '';
+            filterState.search = '';
+            applyFilters();
+            document.getElementById('searchClearBtn').classList.remove('visible');
+            document.getElementById('searchInput').focus();
+        });
+
+        // 香調分類
+        document.querySelectorAll('.filter-chip').forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterState.type = btn.dataset.type;
+                document.querySelectorAll('.filter-chip').forEach(b => {
+                    const active = b === btn;
+                    b.setAttribute('aria-pressed', active ? 'true' : 'false');
+                    b.classList.toggle('active-filter', active);
+                });
+                applyFilters();
+            });
+        });
+
+        // 搜尋範圍 tab
+        document.querySelectorAll('.note-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                filterState.noteScope = tab.dataset.note;
+                document.querySelectorAll('.note-tab').forEach(t => t.classList.remove('active-tab'));
+                tab.classList.add('active-tab');
+                applyFilters();
+            });
+        });
+
+        // 比較模式按鈕
+        document.getElementById('compareModeBtn').addEventListener('click', () => {
+            compareMode ? exitCompareMode() : enterCompareMode();
+        });
+        document.getElementById('doCompareBtn').addEventListener('click', openCompareModal);
+
+        // 問卷按鈕
+        document.getElementById('quizBtn').addEventListener('click', openQuiz);
+    });
+
+    // ============================================================
+    // 新功能 A：收藏清單（localStorage 持久化）
+    // ============================================================
+    let wishSet = new Set(JSON.parse(localStorage.getItem('cm_wishes') || '[]'));
+    let currentModalId = null; // 追蹤目前彈窗開的是哪瓶
+
+    function saveWishes() {
+        localStorage.setItem('cm_wishes', JSON.stringify([...wishSet]));
+    }
+
+    function toggleWish(id) {
+        if (wishSet.has(id)) { wishSet.delete(id); }
+        else { wishSet.add(id); }
+        saveWishes();
+        syncWishUI();
+    }
+
+    function toggleWishFromModal() {
+        if (currentModalId) toggleWish(currentModalId);
+    }
+
+    function syncWishUI() {
+        const count = wishSet.size;
+        const fab = document.getElementById('wishlistFab');
+        fab.classList.toggle('show', count > 0);
+        document.getElementById('wishCount').textContent = count;
+
+        // 地圖格子愛心
+        document.querySelectorAll('.slot.active').forEach(slot => {
+            const id = Number(slot.dataset.id);
+            slot.classList.toggle('wished', wishSet.has(id));
+            const heartBtn = slot.querySelector('.heart-btn');
+            if (heartBtn) heartBtn.setAttribute('aria-label', wishSet.has(id) ? '取消收藏' : '加入收藏');
+        });
+
+        // 清單卡片愛心
+        document.querySelectorAll('.list-card').forEach(card => {
+            const id = Number(card.dataset.id);
+            card.classList.toggle('wished', wishSet.has(id));
+        });
+
+        // 彈窗收藏按鈕
+        if (currentModalId) {
+            const wished = wishSet.has(currentModalId);
+            const label  = document.getElementById('m-heart-label');
+            const btn    = document.getElementById('m-heart-btn');
+            if (label) label.textContent = wished ? '已收藏' : '收藏';
+            if (btn)   btn.classList.toggle('bg-rose-50', wished);
+        }
+
+        renderWishlistDrawer();
+    }
+
+    function renderWishlistDrawer() {
+        const body = document.getElementById('wishlistBody');
+        if (wishSet.size === 0) {
+            body.innerHTML = `<div class="text-center text-slate-400 py-16 px-6">
+                <i data-lucide="heart" class="mx-auto mb-3 text-slate-200" size="40"></i>
+                <p class="font-semibold">還沒有收藏</p>
+                <p class="text-sm mt-1">點擊格子上的愛心或彈窗中的收藏按鈕來加入</p>
+            </div>`;
+            lucide.createIcons();
+            return;
+        }
+        body.innerHTML = [...wishSet].sort((a,b)=>a-b).map(id => {
+            const d = fragranceData[id];
+            return `<div class="wish-item">
+                <span class="wish-num">NO.${id}</span>
+                <span class="wish-name">${d.zh}<small>${d.en}</small></span>
+                ${d.shop ? `<a href="${d.shop}" target="_blank" rel="noopener"
+                    class="shopee-btn text-white text-xs font-bold px-3 py-1.5 rounded-xl shrink-0">購買</a>` : ''}
+                <button onclick="toggleWish(${id})" class="text-slate-300 hover:text-rose-400 transition shrink-0 ml-1" aria-label="移除收藏">
+                    <i data-lucide="x" size="16"></i>
+                </button>
+            </div>`;
+        }).join('');
+        lucide.createIcons();
+    }
+
+    function openWishlist() {
+        renderWishlistDrawer();
+        document.getElementById('wishlistDrawer').classList.add('open');
+        document.getElementById('drawerOverlay').classList.add('show');
+    }
+    function closeWishlist() {
+        document.getElementById('wishlistDrawer').classList.remove('open');
+        document.getElementById('drawerOverlay').classList.remove('show');
+    }
+
+    function copyWishlist() {
+        const list = [...wishSet].sort((a,b)=>a-b)
+            .map(id => `NO.${id} ${fragranceData[id].zh}`).join('\n');
+        navigator.clipboard.writeText(list).then(() => {
+            const btn = document.querySelector('#wishlistDrawer button[onclick="copyWishlist()"]');
+            if (btn) { btn.textContent = '✅ 已複製！'; setTimeout(()=>{ btn.innerHTML='<i data-lucide="copy" size="16"></i> 複製編號清單'; lucide.createIcons(); }, 2000); }
+        });
+    }
+
+    function clearWishlist() {
+        wishSet.clear(); saveWishes(); syncWishUI();
+    }
+
+    // openModal patch：記錄 currentModalId，並在格子加心形按鈕
+    const _origOpenModal = openModal;
+    openModal = function(id) {
+        currentModalId = id;
+        _origOpenModal(id);
+        syncWishUI();
+    };
+    const _origCloseModal = closeModal;
+    closeModal = function() {
+        currentModalId = null;
+        _origCloseModal();
+    };
+
+    // renderMap patch：格子加心形按鈕
+    const _origRenderMap = renderMap;
+    renderMap = function() {
+        _origRenderMap();
+        document.querySelectorAll('.slot.active').forEach(slot => {
+            const id  = Number(slot.dataset.id);
+            const btn = document.createElement('button');
+            btn.className = 'heart-btn';
+            btn.setAttribute('aria-label', wishSet.has(id) ? '取消收藏' : '加入收藏');
+            btn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24"
+                fill="none" stroke="#f43f5e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+            </svg>`;
+            btn.addEventListener('click', (e) => { e.stopPropagation(); toggleWish(id); });
+            slot.appendChild(btn);
+        });
+        syncWishUI();
+    };
+
+    document.getElementById('wishlistFab').addEventListener('click', openWishlist);
+
+    // ============================================================
+    // 新功能 B：個人香味問卷
+    // ============================================================
+    const quizQuestions = [
+        {
+            q: '你偏好哪種香氣濃度？',
+            opts: [
+                { label: '🌸 清淡飄逸，若有若無', tags: ['tea','floral'], keys: ['GREEN','LIGHT','FRESH','TEA'] },
+                { label: '🌺 適中，清晰但不搶眼', tags: ['floral','fruity'], keys: ['ROSE','JASMINE','FRUITY'] },
+                { label: '🌹 濃郁持久，留香明顯', tags: ['woody','milk'], keys: ['MUSK','AMBER','VANILLA','PATCHOULI'] },
+            ]
+        },
+        {
+            q: '最喜歡哪個香調方向？',
+            opts: [
+                { label: '🌸 花香 — 玫瑰、茉莉、鈴蘭', tags: ['floral'], keys: ['ROSE','JASMINE','MUGUET','LILY'] },
+                { label: '🍑 果香 — 水蜜桃、莓果、柑橘', tags: ['fruity'], keys: ['PEACH','BERRY','CITRUS','MANGO','PEAR'] },
+                { label: '🌿 木質/茶香 — 雪松、茶、草本', tags: ['woody','tea'], keys: ['CEDAR','TEA','PINE','HERB','WOOD'] },
+                { label: '🍮 奶甜香 — 香草、焦糖、椰子', tags: ['milk'], keys: ['VANILLA','CARAMEL','MILK','COCONUT','TONKA'] },
+            ]
+        },
+        {
+            q: '你喜歡怎樣的前味（第一印象）？',
+            opts: [
+                { label: '🍋 清新柑橘 — 檸檬、佛手柑', tags: ['tea','fruity'], keys: ['LEMON','BERGAMOT','LIME','CITRUS','ORANGE'] },
+                { label: '🌿 青草草本 — 薄荷、迷迭香', tags: ['tea','woody'], keys: ['MINT','GREEN','ROSEMARY','HERB','PINE'] },
+                { label: '🍓 甜蜜果香 — 草莓、芒果、蘋果', tags: ['fruity','milk'], keys: ['STRAWBERRY','MANGO','APPLE','PEAR','CASSIS'] },
+                { label: '🌸 花香開場 — 玫瑰、橙花', tags: ['floral'], keys: ['ROSE','NEROLI','JASMINE','MUGUET','GARDENIA'] },
+            ]
+        },
+        {
+            q: '你期望的後味（長久留香）是？',
+            opts: [
+                { label: '🪵 溫潤木質 — 雪松、檀香、廣藿香', tags: ['woody'], keys: ['CEDAR','SANDAL','PATCHOULI','VETIVER','WOOD'] },
+                { label: '🤍 柔軟麝香 — 白麝香、琥珀', tags: ['floral','woody'], keys: ['MUSK','AMBER','POWDERY'] },
+                { label: '🍮 甜蜜暖香 — 香草、焦糖、東加豆', tags: ['milk'], keys: ['VANILLA','CARAMEL','TONKA','HONEY'] },
+                { label: '🌿 清爽收尾 — 茶香、草本、苔蘚', tags: ['tea'], keys: ['TEA','MOSS','HERB','OLIBANUM'] },
+            ]
+        },
+        {
+            q: '主要在什麼場合使用？',
+            opts: [
+                { label: '🏡 居家日常 / 蠟燭香氛', tags: ['floral','tea','milk'], keys: ['SOFT','CLEAN','WARM'] },
+                { label: '🌙 夜晚外出 / 特殊場合', tags: ['woody','floral'], keys: ['MUSK','AMBER','ROSE','DARK'] },
+                { label: '💼 辦公室 / 白天工作', tags: ['tea','fruity'], keys: ['FRESH','GREEN','LIGHT','TEA'] },
+                { label: '🌿 戶外活動 / 運動後', tags: ['tea','woody'], keys: ['PINE','HERB','FRESH','MINT','GREEN'] },
+            ]
+        },
+    ];
+
+    let quizStep    = 0;
+    let quizAnswers = []; // 每題選中的 opt 物件
+
+    function openQuiz() {
+        quizStep    = 0;
+        quizAnswers = [];
+        // 清除上次問卷高亮
+        document.querySelectorAll('.slot').forEach(s => {
+            s.classList.remove('quiz-match-1','quiz-match-2','quiz-dimmed');
+        });
+        renderQuizStep();
+        document.getElementById('quizModal').classList.add('show');
+    }
+    function closeQuiz() {
+        document.getElementById('quizModal').classList.remove('show');
+    }
+
+    function renderQuizStep() {
+        const total = quizQuestions.length;
+        const q     = quizQuestions[quizStep];
+
+        document.getElementById('quizProgressFill').style.width = `${(quizStep / total) * 100}%`;
+        document.getElementById('quizPrevBtn').classList.toggle('hidden', quizStep === 0);
+        document.getElementById('quizNextBtn').textContent = quizStep === total - 1 ? '查看推薦結果 ✨' : '下一題';
+        const nBtn = document.getElementById('quizNextBtn'); nBtn.disabled = !quizAnswers[quizStep]; nBtn.style.opacity = quizAnswers[quizStep] !== undefined ? '1' : '0.3';
+
+        document.getElementById('quizStepWrap').innerHTML = `
+            <p class="text-xs font-black text-slate-400 uppercase tracking-widest mb-2">問題 ${quizStep + 1} / ${total}</p>
+            <h3 id="quiz-title" class="text-xl font-black text-slate-800 mb-5">${q.q}</h3>
+            <div class="grid gap-3">
+                ${q.opts.map((opt, i) => `
+                <button class="quiz-option ${quizAnswers[quizStep] === i ? 'selected' : ''}"
+                    onclick="selectQuizOpt(${i})">${opt.label}</button>
+                `).join('')}
+            </div>`;
+    }
+
+    function selectQuizOpt(i) {
+        quizAnswers[quizStep] = i;
+        document.getElementById('quizNextBtn').disabled = false; document.getElementById('quizNextBtn').style.opacity = '1';
+        // 立即更新選取樣式
+        document.querySelectorAll('.quiz-option').forEach((btn, idx) => {
+            btn.classList.toggle('selected', idx === i);
+        });
+    }
+
+    function quizNext() {
+        if (quizAnswers[quizStep] === undefined) return;
+        if (quizStep < quizQuestions.length - 1) {
+            quizStep++;
+            renderQuizStep();
+        } else {
+            showQuizResults();
+        }
+    }
+    function quizPrev() {
+        if (quizStep > 0) { quizStep--; renderQuizStep(); }
+    }
+
+    function showQuizResults() {
+        // 計算每個香精的匹配分數
+        const scores = {};
+        Object.entries(fragranceData).forEach(([id, d]) => {
+            let score = 0;
+            quizAnswers.forEach((optIdx, qIdx) => {
+                const opt = quizQuestions[qIdx].opts[optIdx];
+                // type 匹配
+                opt.tags.forEach(tag => { if (d.types.includes(tag)) score += 3; });
+                // 關鍵字匹配（前中後味）
+                const allNotes = `${d.top||''} ${d.mid||''} ${d.back|''}`.toUpperCase();
+                opt.keys.forEach(kw => { if (allNotes.includes(kw)) score += 2; });
+            });
+            scores[Number(id)] = score;
+        });
+
+        // 排序取 top5
+        const sorted = Object.entries(scores)
+            .sort((a,b) => b[1]-a[1])
+            .slice(0, 5)
+            .map(([id]) => Number(id));
+        const top3 = sorted.slice(0, 3);
+
+        closeQuiz();
+
+        // 地圖格子高亮
+        document.querySelectorAll('.slot.active').forEach(slot => {
+            const id = Number(slot.dataset.id);
+            slot.classList.remove('quiz-match-1','quiz-match-2','quiz-dimmed','highlight','dimmed');
+            if (top3.includes(id))        slot.classList.add('quiz-match-1');
+            else if (sorted.includes(id)) slot.classList.add('quiz-match-2');
+            else                          slot.classList.add('quiz-dimmed');
+        });
+
+        // 清單卡片高亮
+        document.querySelectorAll('.list-card').forEach(card => {
+            const id = Number(card.dataset.id);
+            card.classList.remove('quiz-match-1','quiz-match-2','quiz-dimmed','highlight','dimmed');
+            if (top3.includes(id))        card.classList.add('quiz-match-1');
+            else if (sorted.includes(id)) card.classList.add('quiz-match-2');
+            else                          card.classList.add('quiz-dimmed');
+        });
+
+        // 更新搜尋結果文字
+        const countEl = document.getElementById('searchResultCount');
+        const names = top3.map(id=>`${id} ${fragranceData[id].zh}`).join('、');
+        countEl.innerHTML = `✨ 問卷推薦：<strong>${names}</strong>（及另 ${sorted.length - 3} 瓶備選）&nbsp;
+            <button onclick="clearQuizHighlight()" class="text-orange-500 underline text-xs font-bold ml-2">清除結果</button>`;
+
+        // 捲動到地圖
+        document.getElementById('map-root').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function clearQuizHighlight() {
+        document.querySelectorAll('.slot, .list-card').forEach(s => {
+            s.classList.remove('quiz-match-1','quiz-match-2','quiz-dimmed');
+        });
+        document.getElementById('searchResultCount').textContent = '';
+    }
+
+    // 初始化收藏 UI（等 renderMap 呼叫後才有格子）
+    document.addEventListener('DOMContentLoaded', () => { syncWishUI(); });    </script>
+
+    <!-- ═══ 比較列 ═══ -->
+    <div id="compareBar" role="region" aria-label="比較清單">
+        <div class="flex items-center gap-2 flex-wrap flex-1" id="compareChips">
+            <span style="font-size:.78rem;color:rgba(255,255,255,.5);font-weight:500">已選：</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;flex-shrink:0">
+            <span id="compareHint" style="color:rgba(255,255,255,.4);font-size:.72rem">最多選 3 瓶</span>
+            <button id="doCompareBtn"
+                    style="padding:8px 18px;background:var(--amber);color:#fff;border:none;border-radius:99px;font-weight:700;font-size:.8rem;cursor:pointer;font-family:'DM Sans',sans-serif;opacity:.4;transition:opacity .15s"
+                    disabled>比較</button>
+            <button onclick="exitCompareMode()" style="color:rgba(255,255,255,.5);background:none;border:none;cursor:pointer;transition:color .15s" aria-label="退出比較">
+                <i data-lucide="x" size="18"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- ═══ 比較彈窗 ═══ -->
+    <div id="compareModal" role="dialog" aria-modal="true" aria-label="香精比較" onclick="closeCompareModal()">
+        <div style="background:var(--ivory);border-radius:var(--r-lg);width:100%;max-width:1000px;padding:24px;position:relative;box-shadow:var(--shadow-lg);max-height:90vh;overflow-y:auto;border:1px solid var(--border)" onclick="event.stopPropagation()">
+            <button onclick="closeCompareModal()" style="position:absolute;top:18px;right:18px;color:var(--latte);background:none;border:none;cursor:pointer" aria-label="關閉比較">
+                <i data-lucide="x-circle" size="24"></i>
+            </button>
+            <h3 style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--espresso);margin-bottom:20px;display:flex;align-items:center;gap:8px">
+                <i data-lucide="layers" style="color:var(--gold)" size="18"></i> 香精比較
+            </h3>
+            <div id="compareCards" class="grid gap-4" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))"></div>
+        </div>
+    </div>
+
+    <!-- ═══ QR Code 彈窗 ═══ -->
+    <div id="qrModal" role="dialog" aria-modal="true" aria-label="QR Code" onclick="closeQrModal()">
+        <div style="background:var(--ivory);border-radius:var(--r-lg);width:100%;max-width:280px;padding:32px;text-align:center;box-shadow:var(--shadow-lg);position:relative;border:1px solid var(--border)" onclick="event.stopPropagation()">
+            <button onclick="closeQrModal()" style="position:absolute;top:14px;right:14px;color:var(--latte);background:none;border:none;cursor:pointer" aria-label="關閉">
+                <i data-lucide="x-circle" size="22"></i>
+            </button>
+            <p style="font-size:.62rem;font-weight:700;text-transform:uppercase;letter-spacing:.18em;color:var(--latte);margin-bottom:6px">掃描直達</p>
+            <h3 id="qr-name" style="font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;color:var(--espresso);margin-bottom:20px"></h3>
+            <div id="qr-container" style="display:flex;justify-content:center;margin-bottom:16px"></div>
+            <p style="font-size:.7rem;color:var(--latte)">掃描後直接開啟此香精詳情頁</p>
+        </div>
+    </div>
+
+</body>
+</html>
